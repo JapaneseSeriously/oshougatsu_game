@@ -11,19 +11,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap" rel="stylesheet" />
   <style>
-/* Компактный режим для встраивания в iframe */
-.card, .slide-card, main {
-  padding: 16px 20px !important;
-  margin: 8px auto !important;
-}
-.slide-img, .postcard-img, img {
-  max-height: 260px !important;
-  width: auto !important;
-  object-fit: contain;
-}
-.nav-row, .slide-nav, footer {
-  margin-top: 10px !important;
-} 
     :root {
       --washi: #FAF5EB;
       --washi-dark: #F0E6D3;
@@ -202,6 +189,19 @@
       pointer-events: none;
       z-index: 40;
     }
+    /* Компактный режим для встраивания в iframe */
+.card, .slide-card, main {
+  padding: 16px 20px !important;
+  margin: 8px auto !important;
+}
+.slide-img, .postcard-img, img {
+  max-height: 260px !important;
+  width: auto !important;
+  object-fit: contain;
+}
+.nav-row, .slide-nav, footer {
+  margin-top: 10px !important;
+} 
   </style>
 </head>
 <body class="hide-furigana flex flex-col min-h-screen">
