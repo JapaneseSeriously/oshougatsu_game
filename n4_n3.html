@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>お正月ゲーム（N4・N3）</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --washi: #FAF5EB;
+      --washi-dark: #F0E6D3;
+      --torii: #C83E37;
+      --torii-dark: #9E2C26;
+      --indigo: #2B3A55;
+      --gold: #C99A3B;
+      --matcha: #4E7A51;
+      --card: #FFFDF8;
+      --text: #2C2A29;
+      --muted: #6F675E;
+      --border: #E2D5BE;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Yu Gothic", sans-serif;
+      color: var(--text);
+      background-color: var(--washi);
+      background-image:
+        radial-gradient(circle at 20px 20px, rgba(200, 62, 55, 0.04) 20px, transparent 21px),
+        radial-gradient(circle at 60px 60px, rgba(201, 154, 59, 0.05) 20px, transparent 21px);
+      background-size: 80px 80px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    body.hide-furigana rt {
+      visibility: hidden;
+      font-size: 0;
+    }
+
+    ruby {
+      ruby-align: center;
+    }
+
+    rt {
+      font-size: 0.62em;
+      color: var(--torii-dark);
+      font-weight: 500;
+    }
+
+    /* Top Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(250, 245, 235, 0.94);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--border);
+      padding: 8px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--indigo);
+    }
+
+    .badge-seal {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--torii);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+      box-shadow: 0 2px 6px rgba(200, 62, 55, 0.25);
+    }
+
+    .progress-bar {
+      width: 110px;
+      height: 7px;
+      background: var(--washi-dark);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--torii), var(--gold));
+      width: 9%;
+      transition: width 0.3s ease;
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .ctrl-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--indigo);
+      padding: 5px 11px;
+      border-radius: 99px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.2s;
+      font-family: inherit;
+    }
+
+    .ctrl-btn:hover {
+      border-color: var(--torii);
+      color: var(--torii);
+    }
+
+    .ctrl-btn.active {
+      background: var(--indigo);
+      color: #fff;
+      border-color: var(--indigo);
+    }
+
+    .vol-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 99px;
+      padding: 3px 10px;
+    }
+
+    .vol-wrap input[type="range"] {
+      width: 56px;
+      accent-color: var(--torii);
+      cursor: pointer;
+    }
+
+    /* Main Card */
+    .stage {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 14px 18px;
+    }
+
+    .slide-card {
+      width: 100%;
+      max-width: 820px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(43, 58, 85, 0.08);
+      padding: 20px 24px;
+      text-align: center;
+      animation: fadeIn 0.28s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .slide-title {
+      color: var(--torii);
+      font-size: 1.55rem;
+      margin-bottom: 6px;
+      letter-spacing: 0.04em;
+    }
+
+    .slide-subtitle {
+      color: var(--indigo);
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .slide-text {
+      font-size: 1rem;
+      line-height: 1.75;
+      color: var(--text);
+      max-width: 680px;
+      margin: 0 auto 12px;
+      text-align: left;
+    }
+
+    .slide-text.center {
+      text-align: center;
+    }
+
+    .img-frame {
+      margin: 8px auto 12px;
+      border-radius: 14px;
+      overflow: hidden;
+      display: inline-block;
+      border: 4px solid #fff;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+      background: var(--washi-dark);
+      max-width: 100%;
+    }
+
+    .postcard-img {
+      display: block;
+      max-height: 240px;
+      width: auto;
+      max-width: 100%;
+      object-fit: contain;
+    }
+
+    /* Info Cards (Decorations & Greetings) */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+      margin: 10px 0 12px;
+      text-align: left;
+    }
+
+    .info-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--gold);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+
+    .info-card h4 {
+      color: var(--torii);
+      font-size: 1rem;
+      margin-bottom: 4px;
+    }
+
+    /* Tasks */
+    .task-box {
+      background: var(--washi);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-top: 8px;
+      text-align: left;
+    }
+
+    .task-q {
+      font-weight: 700;
+      color: var(--indigo);
+      font-size: 0.95rem;
+      margin-bottom: 8px;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 8px;
+    }
+
+    .opt-btn {
+      background: #fff;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 0.9rem;
+      font-family: inherit;
+      color: var(--text);
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.18s;
+      line-height: 1.45;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--indigo);
+      background: #f5f7fb;
+    }
+
+    .opt-btn.correct {
+      background: #e8f5e9;
+      border-color: var(--matcha);
+      color: #215725;
+      font-weight: 700;
+    }
+
+    .opt-btn.wrong {
+      background: #fdecea;
+      border-color: var(--torii);
+      color: var(--torii-dark);
+    }
+
+    .check-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      background: #fff;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 10px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      line-height: 1.4;
+      transition: all 0.18s;
+    }
+
+    .check-item.correct {
+      background: #e8f5e9;
+      border-color: var(--matcha);
+      color: #215725;
+    }
+
+    .check-item.wrong {
+      background: #fdecea;
+      border-color: var(--torii);
+      color: var(--torii-dark);
+    }
+
+    .check-item.missed {
+      background: #fff8e1;
+      border-color: var(--gold);
+    }
+
+    .feedback {
+      margin-top: 8px;
+      font-size: 0.88rem;
+      line-height: 1.55;
+      padding: 8px 12px;
+      border-radius: 10px;
+      display: none;
+    }
+
+    .feedback.show {
+      display: block;
+    }
+
+    .feedback.ok {
+      background: #e8f5e9;
+      color: #1f5423;
+      border: 1px solid #a5d6a7;
+    }
+
+    .feedback.err {
+      background: #fdecea;
+      color: var(--torii-dark);
+      border: 1px solid #f5c6cb;
+    }
+
+    /* Matching */
+    .match-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.8fr;
+      gap: 10px;
+    }
+
+    .match-col {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .match-item {
+      background: #fff;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 0.88rem;
+      cursor: pointer;
+      font-family: inherit;
+      text-align: left;
+      transition: all 0.18s;
+    }
+
+    .match-item.selected {
+      border-color: var(--gold);
+      background: #fff8e7;
+    }
+
+    .match-item.matched {
+      border-color: var(--matcha);
+      background: #e8f5e9;
+      color: #215725;
+      font-weight: 700;
+      cursor: default;
+    }
+
+    .match-item.shake {
+      animation: shake 0.3s;
+      border-color: var(--torii);
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+
+    /* Omikuji */
+    .omikuji-area {
+      text-align: center;
+      padding: 6px 0;
+    }
+
+    .omikuji-result {
+      margin: 10px auto 0;
+      max-width: 440px;
+      background: #fff;
+      border: 2px solid var(--torii);
+      border-radius: 12px;
+      padding: 12px 16px;
+      display: none;
+    }
+
+    .omikuji-result.show {
+      display: block;
+    }
+
+    .omikuji-rank {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--torii);
+      margin-bottom: 4px;
+    }
+
+    /* Action Buttons */
+    .primary-btn {
+      background: var(--torii);
+      color: #fff;
+      border: none;
+      border-radius: 99px;
+      padding: 10px 26px;
+      font-size: 1rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(200, 62, 55, 0.25);
+      transition: transform 0.15s, background 0.15s;
+    }
+
+    .primary-btn:hover {
+      background: var(--torii-dark);
+      transform: translateY(-1px);
+    }
+
+    .secondary-btn {
+      background: #fff;
+      color: var(--indigo);
+      border: 2px solid var(--indigo);
+      border-radius: 99px;
+      padding: 9px 22px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .secondary-btn:hover {
+      background: var(--indigo);
+      color: #fff;
+    }
+
+    .nav-row {
+      width: 100%;
+      max-width: 820px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 10px;
+      gap: 10px;
+    }
+
+    .nav-btn {
+      background: #fff;
+      border: 1px solid var(--border);
+      color: var(--indigo);
+      border-radius: 99px;
+      padding: 7px 18px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+      transition: all 0.18s;
+    }
+
+    .nav-btn:hover:not(:disabled) {
+      border-color: var(--torii);
+      color: var(--torii);
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .nav-btn.next {
+      background: var(--torii);
+      color: #fff;
+      border-color: var(--torii);
+    }
+
+    .nav-btn.next:hover:not(:disabled) {
+      background: var(--torii-dark);
+    }
+
+    /* Glossary Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(43, 58, 85, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--card);
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      max-width: 460px;
+      width: 100%;
+      padding: 18px 20px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.18);
+      max-height: 82vh;
+      overflow-y: auto;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+    }
+
+    .modal-header h3 {
+      color: var(--torii);
+      font-size: 1.1rem;
+    }
+
+    .close-btn {
+      background: none;
+      border: none;
+      font-size: 1.3rem;
+      cursor: pointer;
+      color: var(--muted);
+    }
+
+    .vocab-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .vocab-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 6px 8px;
+      background: var(--washi);
+      border-radius: 8px;
+      font-size: 0.9rem;
+    }
+
+    .vocab-jp {
+      font-weight: 700;
+      color: var(--indigo);
+    }
+
+    .vocab-ru {
+      color: var(--text);
+      text-align: right;
+    }
+
+    .bye-screen {
+      text-align: center;
+      padding: 36px 20px;
+    }
+
+    /* Компактный режим для встраивания в iframe */
+    .card, .slide-card, main {
+      padding: 16px 20px !important;
+      margin: 6px auto !important;
+    }
+    .slide-img, .postcard-img, img {
+      max-height: 220px !important;
+      width: auto !important;
+      object-fit: contain;
+    }
+    .nav-row, .slide-nav, footer {
+      margin-top: 8px !important;
+    }
+  </style>
+</head>
+<body class="hide-furigana">
+
+  <audio id="bgm" src="ozouni.mp3" loop preload="auto"></audio>
+
+  <header class="topbar">
+    <div class="progress-wrap">
+      <div class="badge-seal">正</div>
+      <span id="slideCounter">1 / 11</span>
+      <span id="slideTag">お正月</span>
+      <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+    </div>
+    <div class="controls">
+      <button class="ctrl-btn" id="furiganaBtn" type="button">ふりがな <span id="furiganaState">OFF</span></button>
+      <button class="ctrl-btn" id="vocabBtn" type="button">ことば</button>
+      <div class="vol-wrap">
+        <button class="ctrl-btn" id="audioBtn" type="button" style="border:none;padding:2px 6px;">♪ OFF</button>
+        <input type="range" id="volSlider" min="0" max="1" step="0.05" value="0.45">
+      </div>
+    </div>
+  </header>
+
+  <main class="stage">
+    <div class="slide-card" id="slideContainer"></div>
+    <div class="nav-row" id="navRow">
+      <button class="nav-btn" id="prevBtn" type="button">← もどる</button>
+      <button class="nav-btn next" id="nextBtn" type="button">つぎへ →</button>
+    </div>
+  </main>
+
+  <!-- Glossary Modal -->
+  <div class="modal-overlay" id="vocabModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="vocabTitle">ことば（Словарь）</h3>
+        <button class="close-btn" id="closeVocab" type="button">×</button>
+      </div>
+      <ul class="vocab-list" id="vocabList"></ul>
+    </div>
+  </div>
+
+  <script>
+    const slides = [
+      {
+        tag: "スタート",
+        title: "お正月ゲーム（N4・N3）",
+        subtitle: "日本の年末年始の伝統を知ろう！",
+        img: "images/01_cover.jpg",
+        text: "12月の終わりから1月の初めにかけて、日本ではいろいろな行事があります。写真を見ながら、その意味や習慣を学びましょう。",
+        centerText: true,
+        isCover: true,
+        vocab: [
+          ["年末年始（ねんまつねんし）", "конец и начало года"],
+          ["行事（ぎょうじ）", "событие, традиционное мероприятие"],
+          ["伝統（でんとう）", "традиция"],
+          ["習慣（しゅうかん）", "обычай, привычка"]
+        ]
+      },
+      {
+        tag: "大掃除",
+        title: "大掃除",
+        img: "images/02_oosouji.jpg",
+        text: "新しい年を気持ちよく迎えるために、年末に家の中をすみずみまで掃除します。1年分の汚れやホコリを落として、「<ruby>年神様<rt>としがみさま</rt></ruby>」を迎える準備をするという意味があります。",
+        vocab: [
+          ["気持ちよく", "с приятным чувством, с лёгкой душой"],
+          ["迎える（むかえる）", "встречать (Новый год / гостей)"],
+          ["すみずみまで", "до каждого уголка"],
+          ["汚れ（よごれ）", "грязь"],
+          ["ホコリ", "пыль"],
+          ["落とす（おとす）", "удалять, счищать"],
+          ["年神様（としがみさま）", "божество Нового года"]
+        ],
+        quiz: {
+          q: "Q1. 「大掃除」には、どんな意味がありますか。",
+          options: [
+            "新しい家具を買いに行くこと",
+            "1年の汚れを落とし、年神様を迎える準備をすること",
+            "友だちを呼んで、自分の部屋を全部掃除してもらうこと"
+          ],
+          answer: 1,
+          okMsg: "正解！汚れを落として気持ちよく年神様を迎えます。",
+          errMsg: "残念！もう一度考えてみてください。"
+        }
+      },
+      {
+        tag: "お正月飾り",
+        title: "お正月飾り",
+        img: "images/06_gantan.jpg",
+        text: "大掃除が終わったら、<ruby>年神様<rt>としがみさま</rt></ruby>を迎えるためにお正月飾りを飾ります。飾りは12月28日ごろまでに準備するのが良いとされ、29日（苦＝く）や31日（<ruby>一夜飾り<rt>いちやかざり</rt></ruby>）は避けます。",
+        cards: [
+          {
+            name: "<ruby>門松<rt>かどまつ</rt></ruby>",
+            desc: "家の入口に置きます。<ruby>年神様<rt>としがみさま</rt></ruby>が家を見つけるための<ruby>目印<rt>めじるし</rt></ruby>になります。松は<ruby>長寿<rt>ちょうじゅ</rt></ruby>、竹は成長や強さを表しています。"
+          },
+          {
+            name: "しめ飾り",
+            desc: "玄関の上に飾ります。ここはきれいな場所だという<ruby>印<rt>しるし</rt></ruby>で、悪いものや<ruby>邪気<rt>じゃき</rt></ruby>が家の中に入らないようにする意味があります。"
+          },
+          {
+            name: "<ruby>鏡餅<rt>かがみもち</rt></ruby>",
+            desc: "部屋の中や<ruby>床の間<rt>とこのま</rt></ruby>に<ruby>供えます<rt>そなえます</rt></ruby>。<ruby>年神様<rt>としがみさま</rt></ruby>へのお供え物です。2つの丸いお<ruby>餅<rt>もち</rt></ruby>は、去年と今年のつながりや<ruby>調和<rt>ちょうわ</rt></ruby>を表し、上のみかん（だいだい）は家族が長く続くようにという願いが込められています。"
+          }
+        ],
+        vocab: [
+          ["飾る（かざる）", "украшать"],
+          ["避ける（さける）", "избегать"],
+          ["目印（めじるし）", "ориентир, указатель"],
+          ["長寿（ちょうじゅ）", "долголетие"],
+          ["邪気（じゃき）", "злая энергия, нечисть"],
+          ["床の間（とこのま）", "ниша токонома"],
+          ["供える（そなえる）", "преподносить, ставить (как подношение)"],
+          ["調和（ちょうわ）", "гармония"]
+        ],
+        matching: {
+          q: "Q2. 飾りの名前と説明を結びましょう（найди соответствия）",
+          pairs: [
+            { left: "門松", right: "家の前に置き、年神様を呼ぶ目印になる松や竹の飾り" },
+            { left: "しめ飾り", right: "玄関の上に飾り、悪いものが入らないようにするわらの飾り" },
+            { left: "鏡餅", right: "部屋の中や床の間に供える、丸いお餅を2段に重ねた飾り" }
+          ]
+        }
+      },
+      {
+        tag: "忘年会",
+        title: "忘年会",
+        img: "images/03_bounenkai.jpg",
+        text: "「忘年会」の「忘年」は「その年の<ruby>苦労<rt>くろう</rt></ruby>を忘れる」という意味です。12月に会社の<ruby>同僚<rt>どうりょう</rt></ruby>や友だちと居酒屋などに集まり、美味しい料理を食べながらグラスを上げて、1年間の頑張りを<ruby>労い<rt>ねぎらい</rt></ruby>合います。",
+        vocab: [
+          ["苦労（くろう）", "трудности, хлопоты"],
+          ["同僚（どうりょう）", "коллеги"],
+          ["集まる（あつまる）", "собираться"],
+          ["グラスを上げる", "поднимать бокал"],
+          ["労い合う（ねぎらいあう）", "благодарить друг друга за труды"]
+        ],
+        quiz: {
+          q: "Q3. 「忘年会」でよく言われる挨拶はどれですか。",
+          options: [
+            "おめでとうございます",
+            "1年間、お疲れ様でした！",
+            "お大事になさってください"
+          ],
+          answer: 1,
+          okMsg: "正解！「1年間、お疲れ様でした！」と言って乾杯します。",
+          errMsg: "残念！年末のねぎらいの挨拶を選んでみましょう。"
+        }
+      },
+      {
+        tag: "年賀状",
+        title: "年賀状",
+        img: "images/04_nengajou.jpg",
+        text: "1月1日に届くように送る新年の挨拶状を「年賀状」と言います。昔は手書きが普通でしたが、最近はSNSで新年の挨拶を送る人も増えてきました。年賀状には、その年の「<ruby>干支<rt>えと</rt></ruby>」のイラストがよく描かれます。",
+        vocab: [
+          ["届く（とどく）", "доходить, быть доставленным"],
+          ["挨拶状（あいさつじょう）", "поздравительное письмо"],
+          ["手書き（てがき）", "написано от руки"],
+          ["増える（ふえる）", "увеличиваться"],
+          ["干支（えと）", "12-летний зодиакальный цикл"]
+        ],
+        quiz: {
+          q: "Q4. 1月1日に年賀状が届くようにするためには、いつまでにポストに入れることが多いですか。",
+          options: [
+            "12月25日ごろまで",
+            "12月31日の夜",
+            "1月3日ごろまで"
+          ],
+          answer: 0,
+          okMsg: "正解！日本の郵便局では、12月25日ごろまでに出すと元日に届きます。",
+          errMsg: "惜しい！もう少し早めに出す必要があります。"
+        }
+      },
+      {
+        tag: "大晦日",
+        title: "大晦日",
+        img: "images/05_oomisoka.jpg",
+        text: "12月31日の夜を「<ruby>大晦日<rt>おおみそか</rt></ruby>」と言います。この日は、細くて長い麺のように健康で長く生きられるようにと願いを込めて「年越しそば」を食べます。夜中になると、お寺で108回<ruby>鐘<rt>かね</rt></ruby>をつく「<ruby>除夜の鐘<rt>じょやのかね</rt></ruby>」が鳴り響きます。",
+        vocab: [
+          ["願いを込める", "вкладывать желание / надежду"],
+          ["夜中（よなか）", "глубокая ночь"],
+          ["鐘をつく（かねをつく）", "бить в колокол"],
+          ["鳴り響く（なりひびく）", "раздаваться, эхом звучать"],
+          ["煩悩（ぼんのう）", "земные страсти, желания (в буддизме)"]
+        ],
+        quiz: {
+          q: "Q5. 「除夜の鐘」はどうして108回つくのでしょうか。",
+          options: [
+            "1年が108日だから",
+            "人間の108の煩悩を消すため",
+            "昔のお寺の数が108だったから"
+          ],
+          answer: 1,
+          okMsg: "正解！В буддизме считается, что у человека есть 108 земных страстей и желаний (ぼんのう). С каждым ударом колокола одна из них уходит, чтобы встретить Новый год с чистым сердцем.",
+          errMsg: "残念！仏教の考え方に関係があります。"
+        }
+      },
+      {
+        tag: "元旦",
+        title: "元旦",
+        img: "images/01_cover.jpg",
+        text: "1月1日の朝を「元旦」と言います。日本では、年が変わる前と後で挨拶の表現を使い分けます。",
+        cards: [
+          {
+            name: "よいお年を（お迎えください）",
+            desc: "年が変わる前（12月）に、別れるときの挨拶として使います。「いい新しい年を迎えてください」という意味です。"
+          },
+          {
+            name: "あけまして、おめでとうございます",
+            desc: "年が変わった後（1月1日から1月半ばごろまで）に使います。「新しい年が始まりましたね、おめでとうございます」という意味です。"
+          }
+        ],
+        vocab: [
+          ["元旦（がんたん）", "утро 1 января"],
+          ["使い分ける（つかいわける）", "различать в употреблении"],
+          ["迎える（むかえる）", "встречать (Новый год)"],
+          ["以降（いこう）", "начиная с, после"]
+        ],
+        quiz: {
+          q: "Q6. 12月28日に会社の人と別れるとき、どの挨拶を言いますか。",
+          options: [
+            "あけましておめでとうございます",
+            "よいお年をお迎えください",
+            "お疲れ様でした、あけましておめでとう"
+          ],
+          answer: 1,
+          okMsg: "正解！年が変わる前なので「よいお年をお迎えください」を使います。",
+          errMsg: "まだ12月なので、年が変わった後の挨拶は早いですよ。"
+        }
+      },
+      {
+        tag: "初詣",
+        title: "初詣",
+        img: "images/07_hatsumode.jpg",
+        text: "新年になって初めて神社やお寺に行くことを「<ruby>初詣<rt>はつもうで</rt></ruby>」と言います。去年の感謝を伝え、今年1年の健康や幸せをお祈りします。その後、今年の<ruby>運勢<rt>うんせい</rt></ruby>を占う「おみくじ」を引くのも定番の楽しみです。",
+        vocab: [
+          ["感謝を伝える（かんしゃをつたえる）", "выразить благодарность"],
+          ["お祈りする（おいのりする）", "молиться"],
+          ["運勢（うんせい）", "судьба, удача"],
+          ["占う（うらなう）", "гадать, предсказывать"],
+          ["定番（ていばん）", "классика, устоявшаяся традиция"]
+        ],
+        omikuji: [
+          { rank: "大吉", msg: "素晴らしい一年になりそうです！新しいことに挑戦すると、いい結果につながりそうです。" },
+          { rank: "中吉", msg: "落ち着いて進めば、願いが叶う年です。周りの人への感謝を忘れないでください。" },
+          { rank: "吉", msg: "毎日の中に小さな幸せが見つかります。日本語の勉強も順調に進みそうです。" },
+          { rank: "末吉", msg: "少しずつ運気が上がっていきます。焦らずに自分のペースで頑張りましょう。" }
+        ]
+      },
+      {
+        tag: "おせち",
+        title: "おせち料理・お雑煮",
+        img: "images/08_osechi.jpg",
+        text: "お正月に食べる特別な料理を「おせち料理」と言い、「お<ruby>重箱<rt>じゅうばこ</rt></ruby>」という箱にきれいに詰めて食べます。おせちの<ruby>具材<rt>ぐざい</rt></ruby>にはそれぞれ「健康」「金運」などの<ruby>縁起<rt>えんぎ</rt></ruby>のいい意味があります。また、お<ruby>餅<rt>もち</rt></ruby>が入った温かいスープ「お雑煮」も地域によって味が違います。",
+        vocab: [
+          ["詰める（つめる）", "аккуратно укладывать (в коробку)"],
+          ["具材（ぐざい）", "ингредиенты"],
+          ["縁起がいい（えんぎがいい）", "сулящий удачу, благоприятный"],
+          ["黒豆（くろまめ）", "чёрная фасоль"],
+          ["数の子（かずのこ）", "икра сельди"],
+          ["えび（海老）", "креветка"],
+          ["昆布巻き（こぶまき）", "рулет из водорослей комбу"]
+        ],
+        multiQuiz: {
+          q: "Q7. おせち料理の具材と意味の組み合わせとして、正しいものをすべて選んでください。",
+          options: [
+            { text: "黒豆（くろまめ） — まめに（健康で元気に）働けるように", correct: true },
+            { text: "えび（海老） — 腰が曲がるまで長生きできるように", correct: true },
+            { text: "数の子（かずのこ） — 子どもがたくさん生まれるように", correct: true },
+            { text: "昆布巻き（こぶまき） — 「よろこぶ」にかけた、喜びが増えるように", correct: true },
+            { text: "たこ焼き — お金が空から降ってくるように", correct: false },
+            { text: "フライドポテト — 試験に必ず合格できるように", correct: false }
+          ],
+          okMsg: "全部正解！おせちの具材には一つひとつ素敵な願いが込められています。",
+          errMsg: "惜しい！緑の項目が正しい組み合わせです。確認してみてください。"
+        }
+      },
+      {
+        tag: "お年玉",
+        title: "お年玉",
+        img: "images/09_otoshidama.jpg",
+        text: "お正月には、<ruby>親戚<rt>しんせき</rt></ruby>の大人から子どもたちへお金を渡す「お年玉」という習慣があります。お金はそのまま渡すのではなく、「ポチ袋」と呼ばれる小さな可愛い<ruby>封筒<rt>ふうとう</rt></ruby>に入れて渡します。",
+        vocab: [
+          ["親戚（しんせき）", "родственники"],
+          ["渡す（わたす）", "передавать, вручать"],
+          ["習慣（しゅうかん）", "обычай, традиция"],
+          ["封筒（ふうとう）", "конверт"],
+          ["ポチ袋（ぽちぶくろ）", "маленький конвертик для отосидама"]
+        ],
+        quiz: {
+          q: "Q8. 日本のマナーとして、お年玉を渡すときに一番ふさわしい方法はどれですか。",
+          options: [
+            "お金を折らずにそのまま手渡す",
+            "ポチ袋に入れてから渡す",
+            "レジ袋に入れて渡す"
+          ],
+          answer: 1,
+          okMsg: "正解！可愛いポチ袋に入れて渡すのがマナーです。",
+          errMsg: "残念！お金はそのままではなく、専用の袋に入れます。"
+        }
+      },
+      {
+        tag: "おしまい",
+        title: "おつかれさまでした！",
+        img: "images/10_finale.jpg",
+        text: "これで日本の「お正月」の旅は終わりです。知っている習慣や、やってみたい伝統はありましたか？<br>今年も、皆さんにとって素晴らしい一年になりますように！",
+        centerText: true,
+        isFinale: true,
+        vocab: [
+          ["おつかれさまでした", "отличная работа / спасибо за занятие"],
+          ["素晴らしい（すばらしい）", "замечательный, прекрасный"]
+        ]
+      }
+    ];
+
+    let current = 0;
+    let audioOn = false;
+    let audioCtx = null;
+    let kotoTimer = null;
+
+    const bgm = document.getElementById("bgm");
+    const audioBtn = document.getElementById("audioBtn");
+    const volSlider = document.getElementById("volSlider");
+    const furiganaBtn = document.getElementById("furiganaBtn");
+    const furiganaState = document.getElementById("furiganaState");
+    const vocabBtn = document.getElementById("vocabBtn");
+    const vocabModal = document.getElementById("vocabModal");
+    const vocabList = document.getElementById("vocabList");
+    const closeVocab = document.getElementById("closeVocab");
+    const slideContainer = document.getElementById("slideContainer");
+    const slideCounter = document.getElementById("slideCounter");
+    const slideTag = document.getElementById("slideTag");
+    const progressFill = document.getElementById("progressFill");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const navRow = document.getElementById("navRow");
+
+    bgm.volume = parseFloat(volSlider.value);
+
+    function startKotoFallback() {
+      if (kotoTimer) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const scale = [261.63, 293.66, 329.63, 392.00, 440.00, 523.25];
+        let step = 0;
+        kotoTimer = setInterval(() => {
+          if (!audioOn) return;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "triangle";
+          osc.frequency.value = scale[step % scale.length];
+          gain.gain.setValueAtTime(parseFloat(volSlider.value) * 0.08, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.7);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + 0.72);
+          step = (step + (Math.random() > 0.4 ? 1 : 2)) % scale.length;
+        }, 650);
+      } catch (e) {}
+    }
+
+    function stopKotoFallback() {
+      if (kotoTimer) {
+        clearInterval(kotoTimer);
+        kotoTimer = null;
+      }
+    }
+
+    function toggleAudio(forceOn) {
+      audioOn = typeof forceOn === "boolean" ? forceOn : !audioOn;
+      audioBtn.textContent = audioOn ? "♪ ON" : "♪ OFF";
+      if (audioOn) {
+        bgm.play().then(() => {
+          stopKotoFallback();
+        }).catch(() => {
+          startKotoFallback();
+        });
+      } else {
+        bgm.pause();
+        stopKotoFallback();
+      }
+    }
+
+    audioBtn.addEventListener("click", () => toggleAudio());
+    volSlider.addEventListener("input", () => {
+      bgm.volume = parseFloat(volSlider.value);
+    });
+
+    furiganaBtn.addEventListener("click", () => {
+      const hidden = document.body.classList.toggle("hide-furigana");
+      furiganaState.textContent = hidden ? "OFF" : "ON";
+      furiganaBtn.classList.toggle("active", !hidden);
+    });
+
+    vocabBtn.addEventListener("click", () => {
+      const s = slides[current];
+      vocabList.innerHTML = (s.vocab || []).map(
+        ([jp, ru]) => `<li><span class="vocab-jp">${jp}</span><span class="vocab-ru">${ru}</span></li>`
+      ).join("");
+      vocabModal.classList.add("open");
+    });
+
+    closeVocab.addEventListener("click", () => vocabModal.classList.remove("open"));
+    vocabModal.addEventListener("click", (e) => {
+      if (e.target === vocabModal) vocabModal.classList.remove("open");
+    });
+
+    function renderSlide() {
+      const s = slides[current];
+      slideCounter.textContent = `${current + 1} / ${slides.length}`;
+      slideTag.textContent = s.tag;
+      progressFill.style.width = `${((current + 1) / slides.length) * 100}%`;
+      prevBtn.disabled = current === 0;
+      nextBtn.disabled = current === slides.length - 1;
+      navRow.style.display = s.isCover || s.isFinale ? "none" : "flex";
+
+      let html = `<h2 class="slide-title">${s.title}</h2>`;
+      if (s.subtitle) html += `<p class="slide-subtitle">${s.subtitle}</p>`;
+      html += `<p class="slide-text ${s.centerText ? "center" : ""}">${s.text}</p>`;
+      html += `<div class="img-frame"><img class="postcard-img" src="${s.img}" alt="${s.tag}" onerror="this.style.display='none'"></div>`;
+
+      if (s.cards) {
+        html += `<div class="info-grid">` + s.cards.map(c =>
+          `<div class="info-card"><h4>${c.name}</h4><p>${c.desc}</p></div>`
+        ).join("") + `</div>`;
+      }
+
+      if (s.isCover) {
+        html += `<div style="margin-top:12px;"><button class="primary-btn" id="startBtn" type="button">スタート！</button></div>`;
+      }
+
+      if (s.quiz) {
+        html += `
+          <div class="task-box">
+            <div class="task-q">${s.quiz.q}</div>
+            <div class="options-grid" id="quizOptions">
+              ${s.quiz.options.map((opt, idx) => `<button class="opt-btn" data-idx="${idx}" type="button">${opt}</button>`).join("")}
+            </div>
+            <div class="feedback" id="quizFeedback"></div>
+          </div>`;
+      }
+
+      if (s.matching) {
+        const rights = s.matching.pairs.map((p, i) => ({ text: p.right, id: i })).sort(() => Math.random() - 0.5);
+        html += `
+          <div class="task-box">
+            <div class="task-q">${s.matching.q}</div>
+            <div class="match-grid">
+              <div class="match-col" id="leftCol">
+                ${s.matching.pairs.map((p, i) => `<button class="match-item" data-side="left" data-id="${i}" type="button">${p.left}</button>`).join("")}
+              </div>
+              <div class="match-col" id="rightCol">
+                ${rights.map(r => `<button class="match-item" data-side="right" data-id="${r.id}" type="button">${r.text}</button>`).join("")}
+              </div>
+            </div>
+            <div class="feedback" id="matchFeedback"></div>
+          </div>`;
+      }
+
+      if (s.omikuji) {
+        html += `
+          <div class="task-box omikuji-area">
+            <p class="task-q" style="text-align:center;">ボタンを押して おみくじを引きましょう（вытяните свой омикудзи）</p>
+            <button class="primary-btn" id="omikujiBtn" type="button">おみくじを引く</button>
+            <div class="omikuji-result" id="omikujiResult">
+              <div class="omikuji-rank" id="omikujiRank"></div>
+              <p id="omikujiMsg"></p>
+            </div>
+          </div>`;
+      }
+
+      if (s.multiQuiz) {
+        html += `
+          <div class="task-box">
+            <div class="task-q">${s.multiQuiz.q}</div>
+            <div class="check-list" id="multiList">
+              ${s.multiQuiz.options.map((o, i) =>
+                `<label class="check-item" data-idx="${i}">
+                  <input type="checkbox" value="${i}" style="margin-top:3px;">
+                  <span>${o.text}</span>
+                </label>`
+              ).join("")}
+            </div>
+            <button class="primary-btn" id="checkMultiBtn" type="button" style="padding:7px 20px;font-size:0.9rem;">こたえ合わせ</button>
+            <div class="feedback" id="multiFeedback"></div>
+          </div>`;
+      }
+
+      if (s.isFinale) {
+        html += `
+          <div style="margin-top:14px;display:flex;justify-content:center;gap:12px;flex-wrap:wrap;">
+            <button class="primary-btn" id="restartBtn" type="button">もういちど</button>
+            <button class="secondary-btn" id="endBtn" type="button">おしまい</button>
+          </div>`;
+      }
+
+      slideContainer.innerHTML = html;
+
+      // Wire events
+      const startBtn = document.getElementById("startBtn");
+      if (startBtn) {
+        startBtn.addEventListener("click", () => {
+          toggleAudio(true);
+          current = 1;
+          renderSlide();
+        });
+      }
+
+      const quizOptions = document.getElementById("quizOptions");
+      if (quizOptions) {
+        const fb = document.getElementById("quizFeedback");
+        quizOptions.querySelectorAll(".opt-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const idx = parseInt(btn.dataset.idx, 10);
+            quizOptions.querySelectorAll(".opt-btn").forEach(b => b.classList.remove("wrong"));
+            if (idx === s.quiz.answer) {
+              btn.classList.add("correct");
+              fb.className = "feedback show ok";
+              fb.textContent = s.quiz.okMsg;
+              quizOptions.querySelectorAll(".opt-btn").forEach(b => b.disabled = true);
+            } else {
+              btn.classList.add("wrong");
+              fb.className = "feedback show err";
+              fb.textContent = s.quiz.errMsg;
+            }
+          });
+        });
+      }
+
+      if (s.matching) {
+        let selLeft = null;
+        let selRight = null;
+        let matchedCount = 0;
+        const fb = document.getElementById("matchFeedback");
+        slideContainer.querySelectorAll(".match-item").forEach(item => {
+          item.addEventListener("click", () => {
+            if (item.classList.contains("matched")) return;
+            const side = item.dataset.side;
+            if (side === "left") {
+              slideContainer.querySelectorAll('[data-side="left"]').forEach(el => el.classList.remove("selected"));
+              selLeft = item;
+            } else {
+              slideContainer.querySelectorAll('[data-side="right"]').forEach(el => el.classList.remove("selected"));
+              selRight = item;
+            }
+            item.classList.add("selected");
+
+            if (selLeft && selRight) {
+              if (selLeft.dataset.id === selRight.dataset.id) {
+                selLeft.classList.remove("selected");
+                selRight.classList.remove("selected");
+                selLeft.classList.add("matched");
+                selRight.classList.add("matched");
+                matchedCount++;
+                if (matchedCount === s.matching.pairs.length) {
+                  fb.className = "feedback show ok";
+                  fb.textContent = "すべて正解！お正月飾りの意味がよく分かりましたね。";
+                }
+              } else {
+                const a = selLeft, b = selRight;
+                a.classList.add("shake");
+                b.classList.add("
