@@ -1188,4 +1188,97 @@
               } else {
                 const a = selLeft, b = selRight;
                 a.classList.add("shake");
-                b.classList.add("
+                b.classList.add("shake");
+                setTimeout(() => {
+                  a.classList.remove("selected", "shake");
+                  b.classList.remove("selected", "shake");
+                }, 320);
+              }
+              selLeft = null;
+              selRight = null;
+            }
+          });
+        });
+      }
+
+      const omikujiBtn = document.getElementById("omikujiBtn");
+      if (omikujiBtn) {
+        omikujiBtn.addEventListener("click", () => {
+          const pick = s.omikuji[Math.floor(Math.random() * s.omikuji.length)];
+          document.getElementById("omikujiRank").textContent = pick.rank;
+          document.getElementById("omikujiMsg").textContent = pick.msg;
+          document.getElementById("omikujiResult").classList.add("show");
+          omikujiBtn.textContent = "もう一回引く";
+        });
+      }
+
+      const checkMultiBtn = document.getElementById("checkMultiBtn");
+      if (checkMultiBtn) {
+        checkMultiBtn.addEventListener("click", () => {
+          const labels = slideContainer.querySelectorAll(".check-item");
+          let allRight = true;
+          labels.forEach(lbl => {
+            const idx = parseInt(lbl.dataset.idx, 10);
+            const checked = lbl.querySelector("input").checked;
+            const isCorrect = s.multiQuiz.options[idx].correct;
+            lbl.classList.remove("correct", "wrong", "missed");
+            if (isCorrect && checked) {
+              lbl.classList.add("correct");
+            } else if (!isCorrect && checked) {
+              lbl.classList.add("wrong");
+              allRight = false;
+            } else if (isCorrect && !checked) {
+              lbl.classList.add("missed");
+              allRight = false;
+            }
+          });
+          const fb = document.getElementById("multiFeedback");
+          fb.className = `feedback show ${allRight ? "ok" : "err"}`;
+          fb.textContent = allRight ? s.multiQuiz.okMsg : s.multiQuiz.errMsg;
+        });
+      }
+
+      const restartBtn = document.getElementById("restartBtn");
+      if (restartBtn) {
+        restartBtn.addEventListener("click", () => {
+          current = 0;
+          renderSlide();
+        });
+      }
+
+      const endBtn = document.getElementById("endBtn");
+      if (endBtn) {
+        endBtn.addEventListener("click", () => {
+          toggleAudio(false);
+          slideContainer.innerHTML = `
+            <div class="bye-screen">
+              <h2 class="slide-title" style="font-size:2rem;">ありがとう！</h2>
+              <p class="slide-subtitle" style="margin-top:8px;">よいお年をお迎えください。</p>
+              <button class="primary-btn" id="backStartBtn" type="button" style="margin-top:20px;">もういちど あそぶ</button>
+            </div>`;
+          document.getElementById("backStartBtn").addEventListener("click", () => {
+            current = 0;
+            renderSlide();
+          });
+        });
+      }
+    }
+
+    prevBtn.addEventListener("click", () => {
+      if (current > 0) {
+        current--;
+        renderSlide();
+      }
+    });
+
+    nextBtn.addEventListener("click", () => {
+      if (current < slides.length - 1) {
+        current++;
+        renderSlide();
+      }
+    });
+
+    document.addEventListener("DOMContentLoaded", renderSlide);
+  </script>
+</body>
+</html>
