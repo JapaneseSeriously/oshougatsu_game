@@ -8,14 +8,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap&subset=cyrillic" rel="stylesheet">
-  /* Нормальный шрифт для русского текста */
-.vocab-ru, .feedback {
-  font-family: "Nunito", "Segoe UI", system-ui, -apple-system, sans-serif !important;
-  letter-spacing: 0 !important;
-}
-body {
-  font-family: "Nunito", "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Yu Gothic", sans-serif !important;
-}
   <style>
     :root {
       --washi: #FAF5EB;
@@ -659,6 +651,15 @@ body {
   max-width: none !important;
   width: 100% !important;
   margin-top: 8px !important;
+}
+    /* Более плотный и привычный русский шрифт */
+.vocab-ru, .feedback {
+  font-family: "Segoe UI", Arial, Roboto, system-ui, sans-serif !important;
+  letter-spacing: -0.01em !important;
+  font-size: 0.94rem !important;
+}
+.modal-header h3 {
+  font-family: "Segoe UI", Arial, Roboto, "Zen Maru Gothic", sans-serif !important;
 }
   </style>
 </head>
