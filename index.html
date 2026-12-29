@@ -500,11 +500,12 @@
         type: 'cover',
         headerTitle: 'お正月ゲーム',
         titleHtml: 'お<ruby><rb>正月</rb><rt>しょうがつ</rt></ruby>ゲーム',
-        subtitleHtml: 'たのしい にほんの おしょうがつ (JLPT N5)',
+        subtitleHtml: '<ruby><rb>楽</rb><rt>たの</rt></ruby>しい <ruby><rb>日本</rb><rt>にほん</rt></ruby>の お<ruby><rb>正月</rb><rt>しょうがつ</rt></ruby> (JLPT N5+)',
         image: 'images/01_cover.jpg',
         imageAlt: 'お正月 (Fuji & Kadomatsu)',
         dict: [
-          { jp: 'お<ruby><rb>正月</rb><rt>しょうがつ</rt></ruby>', reading: 'осёгацу', ru: 'японский Новый год' }
+          { jp: 'お<ruby><rb>正月</rb><rt>しょうがつ</rt></ruby>', reading: 'おしょうがつ', ru: 'японский Новый год' },
+          { jp: '<ruby><rb>楽</rb><rt>たの</rt></ruby>しい', reading: 'たのしい', ru: 'весёлый, приятный' }
         ]
       },
 
@@ -513,7 +514,7 @@
         id: 's1',
         headerTitle: '大掃除',
         titleHtml: '<ruby><rb>大掃除</rb><rt>おおそうじ</rt></ruby>',
-        introHtml: '<ruby><rb>新</rb><rt>あたら</rt></ruby>しい としを むかえる ために、<ruby><rb>家</rb><rt>いえ</rt></ruby>を きれいに します。',
+        introHtml: '<ruby><rb>新</rb><rt>あたら</rt></ruby>しい <ruby><rb>年</rb><rt>とし</rt></ruby>を <ruby><rb>迎</rb><rt>むか</rt></ruby>える ために、<ruby><rb>家</rb><rt>いえ</rt></ruby>を きれいに します。',
         image: 'images/02_oosouji.jpg',
         imageAlt: '大掃除 (Oosouji)',
         tasks: [
@@ -522,19 +523,20 @@
             kind: 'choice',
             questionHtml: '<ruby><rb>大掃除</rb><rt>おおそうじ</rt></ruby>は いつ しますか？',
             options: [
-              { label: '12がつ の おわり', correct: true },
-              { label: '1がつ の はじめ', correct: false },
-              { label: '8がつ の なつ', correct: false }
+              { label: '<ruby><rb>12月</rb><rt>じゅうにがつ</rt></ruby> の <ruby><rb>終</rb><rt>お</rt></ruby>わり', correct: true },
+              { label: '<ruby><rb>1月</rb><rt>いちがつ</rt></ruby> の <ruby><rb>始</rb><rt>はじ</rt></ruby>め', correct: false },
+              { label: '<ruby><rb>8月</rb><rt>はちがつ</rt></ruby> の <ruby><rb>夏</rb><rt>なつ</rt></ruby>', correct: false }
             ]
           }
         ],
         dict: [
-          { jp: '～ために', reading: '～тамэни', ru: 'чтобы' },
+          { jp: '～ために', reading: '～ために', ru: 'чтобы, ради' },
           { jp: '<ruby><rb>家</rb><rt>いえ</rt></ruby>', reading: 'いえ', ru: 'дом' },
           { jp: '<ruby><rb>新</rb><rt>あたら</rt></ruby>しい', reading: 'あたらしい', ru: 'новый' },
+          { jp: '<ruby><rb>年</rb><rt>とし</rt></ruby>', reading: 'とし', ru: 'год' },
           { jp: '<ruby><rb>大掃除</rb><rt>おおそうじ</rt></ruby>', reading: 'おおそうじ', ru: 'генеральная уборка' },
-          { jp: 'おわり', reading: 'おわり', ru: 'конец' },
-          { jp: 'はじめ', reading: 'はじめ', ru: 'начало' }
+          { jp: '<ruby><rb>終</rb><rt>お</rt></ruby>わり', reading: 'おわり', ru: 'конец' },
+          { jp: '<ruby><rb>始</rb><rt>はじ</rt></ruby>め', reading: 'はじめ', ru: 'начало' }
         ]
       },
 
@@ -552,9 +554,9 @@
             kind: 'choice',
             questionHtml: '<ruby><rb>忘年会</rb><rt>ぼうねんかい</rt></ruby>で <ruby><rb>友</rb><rt>とも</rt></ruby>だちに なんと <ruby><rb>言</rb><rt>い</rt></ruby>いますか？',
             options: [
-              { label: '1ねんかん、おつかれさま！', correct: true },
+              { label: '<ruby><rb>1年間</rb><rt>いちねんかん</rt></ruby>、おつかれさま！', correct: true },
               { label: 'あけまして おめでとう！', correct: false },
-              { label: 'おたんじょうび おめでとう！', correct: false }
+              { label: 'お<ruby><rb>誕生日</rb><rt>たんじょうび</rt></ruby> おめでとう！', correct: false }
             ]
           }
         ],
@@ -564,7 +566,8 @@
           { jp: '<ruby><rb>友</rb><rt>とも</rt></ruby>だち', reading: 'ともだち', ru: 'друг' },
           { jp: '<ruby><rb>食</rb><rt>た</rt></ruby>べます', reading: 'たべます', ru: 'есть' },
           { jp: '<ruby><rb>言</rb><rt>い</rt></ruby>います', reading: 'いいます', ru: 'говорить' },
-          { jp: 'おつかれさま', reading: 'おつかれさま', ru: 'спасибо за труд / молодец!' }
+          { jp: '<ruby><rb>1年間</rb><rt>いちねんかん</rt></ruby>', reading: 'いちねんかん', ru: 'в течение года / за весь год' },
+          { jp: 'お<ruby><rb>疲</rb><rt>つか</rt></ruby>れさま', reading: 'おつかれさま', ru: 'спасибо за труд / молодец!' }
         ]
       },
 
@@ -573,25 +576,28 @@
         id: 's3',
         headerTitle: '年賀状',
         titleHtml: '<ruby><rb>年賀状</rb><rt>ねんがじょう</rt></ruby>',
-        introHtml: 'としの はじめに <ruby><rb>届</rb><rt>とど</rt></ruby>くように おくる てがみです。',
+        introHtml: '<ruby><rb>年</rb><rt>とし</rt></ruby>の <ruby><rb>始</rb><rt>はじ</rt></ruby>めに <ruby><rb>届</rb><rt>とど</rt></ruby>くように <ruby><rb>送</rb><rt>おく</rt></ruby>る はがきです。',
         image: 'images/04_nengajou.jpg',
         imageAlt: '年賀状 (Nengajou)',
         tasks: [
           {
             id: 's3-q1',
             kind: 'choice',
-            questionHtml: '1がつ 1にちに とどくように、いつ ポストに いれますか？',
+            questionHtml: '<ruby><rb>1月1日</rb><rt>いちがつついたち</rt></ruby>に <ruby><rb>届</rb><rt>とど</rt></ruby>くように、いつ ポストに <ruby><rb>入</rb><rt>い</rt></ruby>れますか？',
             options: [
-              { label: '12がつ 25にち ごろまで', correct: true },
-              { label: '1がつ 1にち の あさ', correct: false },
-              { label: '1がつ 10にち ごろ', correct: false }
+              { label: '<ruby><rb>12月25日</rb><rt>じゅうにがつにじゅうごにち</rt></ruby> ごろまで', correct: true },
+              { label: '<ruby><rb>1月1日</rb><rt>いちがつついたち</rt></ruby> の <ruby><rb>朝</rb><rt>あさ</rt></ruby>', correct: false },
+              { label: '<ruby><rb>1月10日</rb><rt>いちがつとおか</rt></ruby> ごろ', correct: false }
             ]
           }
         ],
         dict: [
           { jp: '<ruby><rb>年賀状</rb><rt>ねんがじょう</rt></ruby>', reading: 'ねんがじょう', ru: 'новогодняя открытка' },
+          { jp: 'はがき', reading: 'はがき', ru: 'почтовая открытка' },
           { jp: '<ruby><rb>届</rb><rt>とど</rt></ruby>きます', reading: 'とどきます', ru: 'доходить, быть доставленным' },
-          { jp: 'ポストに いれます', reading: 'ぽすとにいれます', ru: 'опустить в почтовый ящик' },
+          { jp: '<ruby><rb>送</rb><rt>おく</rt></ruby>ります', reading: 'おくります', ru: 'отправлять' },
+          { jp: 'ポストに <ruby><rb>入</rb><rt>い</rt></ruby>れます', reading: 'ぽすとにいれます', ru: 'опустить в почтовый ящик' },
+          { jp: '<ruby><rb>朝</rb><rt>あさ</rt></ruby>', reading: 'あさ', ru: 'утро' },
           { jp: '～ごろまで', reading: '～ごろまで', ru: 'примерно до' }
         ]
       },
@@ -601,14 +607,14 @@
         id: 's4',
         headerTitle: '大晦日',
         titleHtml: '<ruby><rb>大晦日</rb><rt>おおみそか</rt></ruby>',
-        introHtml: '12がつ 31にちに <ruby><rb>長</rb><rt>なが</rt></ruby>い そばを <ruby><rb>食</rb><rt>た</rt></ruby>べます。',
+        introHtml: '<ruby><rb>12月31日</rb><rt>じゅうにがつさんじゅういちにち</rt></ruby>に <ruby><rb>長</rb><rt>なが</rt></ruby>い そばを <ruby><rb>食</rb><rt>た</rt></ruby>べます。',
         image: 'images/05_oomisoka.jpg',
         imageAlt: '大晦日 (Oomisoka)',
         tasks: [
           {
             id: 's4-q1',
             kind: 'choice',
-            questionHtml: '<ruby><rb>除夜</rb><rt>じょや</rt></ruby>の<ruby><rb>鐘</rb><rt>かね</rt></ruby>は なんかい ならしますか？',
+            questionHtml: '<ruby><rb>除夜</rb><rt>じょや</rt></ruby>の<ruby><rb>鐘</rb><rt>かね</rt></ruby>は <ruby><rb>何回</rb><rt>なんかい</rt></ruby> ならしますか？',
             explanationRu: 'В буддизме считается, что у человека есть 108 земных страстей и желаний (ぼんのう). С каждым ударом колокола одна из них уходит, чтобы встретить Новый год с чистым сердцем.',
             options: [
               { label: '10', correct: false },
@@ -621,6 +627,7 @@
           { jp: '<ruby><rb>食</rb><rt>た</rt></ruby>べます', reading: 'たべます', ru: 'есть' },
           { jp: '<ruby><rb>長</rb><rt>なが</rt></ruby>い', reading: 'ながい', ru: 'длинный' },
           { jp: '<ruby><rb>除夜</rb><rt>じょや</rt></ruby>の<ruby><rb>鐘</rb><rt>かね</rt></ruby>', reading: 'じょやのかね', ru: 'новогодний колокол' },
+          { jp: '<ruby><rb>何回</rb><rt>なんかい</rt></ruby>', reading: 'なんかい', ru: 'сколько раз' },
           { jp: 'ならします', reading: 'ならします', ru: 'звонить (в колокол)' }
         ]
       },
@@ -630,31 +637,32 @@
         id: 's5',
         headerTitle: '元旦',
         titleHtml: '<ruby><rb>元旦</rb><rt>がんたん</rt></ruby>',
-        introHtml: '<ruby><rb>家</rb><rt>いえ</rt></ruby>の <ruby><rb>前</rb><rt>まえ</rt></ruby>や <ruby><rb>中</rb><rt>なか</rt></ruby>に かざりを おきます。',
+        introHtml: '<ruby><rb>家</rb><rt>いえ</rt></ruby>の <ruby><rb>前</rb><rt>まえ</rt></ruby>や <ruby><rb>中</rb><rt>なか</rt></ruby>に <ruby><rb>飾</rb><rt>かざ</rt></ruby>りを <ruby><rb>置</rb><rt>お</rt></ruby>きます。',
         image: 'images/06_gantan.jpg',
         imageAlt: '元旦 (Gantan)',
         tasks: [
           {
             id: 's5-match',
             kind: 'match',
-            questionHtml: 'かざりの なまえと せつめいを あわせましょう！ <span class="text-[#4E7C59] text-sm font-normal">(найди соответствия)</span>',
+            questionHtml: '<ruby><rb>飾</rb><rt>かざ</rt></ruby>りの <ruby><rb>名前</rb><rt>なまえ</rt></ruby>と <ruby><rb>説明</rb><rt>せつめい</rt></ruby>を <ruby><rb>合</rb><rt>あ</rt></ruby>わせましょう！ <span class="text-[#4E7C59] text-sm font-normal">(найди соответствия)</span>',
             pairs: [
-              { id: 'kadomatsu', word: '<ruby><rb>門松</rb><rt>かどまつ</rt></ruby>', desc: 'たけと まつ の かざり' },
-              { id: 'shimekazari', word: 'しめ<ruby><rb>飾</rb><rt>かざ</rt></ruby>り', desc: 'わら の かざり' },
-              { id: 'kagamimochi', word: '<ruby><rb>鏡餅</rb><rt>かがみもち</rt></ruby>', desc: 'まるい おもち の かざり' }
+              { id: 'kadomatsu', word: '<ruby><rb>門松</rb><rt>かどまつ</rt></ruby>', desc: '<ruby><rb>竹</rb><rt>たけ</rt></ruby>と <ruby><rb>松</rb><rt>まつ</rt></ruby>の <ruby><rb>飾</rb><rt>かざ</rt></ruby>り' },
+              { id: 'shimekazari', word: 'しめ<ruby><rb>飾</rb><rt>かざ</rt></ruby>り', desc: 'わらの <ruby><rb>飾</rb><rt>かざ</rt></ruby>り' },
+              { id: 'kagamimochi', word: '<ruby><rb>鏡餅</rb><rt>かがみもち</rt></ruby>', desc: '<ruby><rb>丸</rb><rt>まる</rt></ruby>い お<ruby><rb>餅</rb><rt>もち</rt></ruby>の <ruby><rb>飾</rb><rt>かざ</rt></ruby>り' }
             ]
           }
         ],
         dict: [
           { jp: '<ruby><rb>家</rb><rt>いえ</rt></ruby>の<ruby><rb>前</rb><rt>まえ</rt></ruby>', reading: 'いえのまえ', ru: 'перед домом' },
           { jp: '<ruby><rb>中</rb><rt>なか</rt></ruby>', reading: 'なか', ru: 'внутри' },
-          { jp: 'おきます', reading: 'おきます', ru: 'ставить / класть' },
-          { jp: 'かざり', reading: 'かざり', ru: 'украшение' },
+          { jp: '<ruby><rb>置</rb><rt>お</rt></ruby>きます', reading: 'おきます', ru: 'ставить / класть' },
+          { jp: '<ruby><rb>飾</rb><rt>かざ</rt></ruby>り', reading: 'かざり', ru: 'украшение' },
+          { jp: '<ruby><rb>説明</rb><rt>せつめい</rt></ruby>', reading: 'せつめい', ru: 'объяснение, описание' },
           { jp: 'わら', reading: 'わら', ru: 'солома' },
-          { jp: 'まるい', reading: 'まるい', ru: 'круглый' },
-          { jp: 'たけ', reading: 'たけ', ru: 'бамбук' },
-          { jp: 'まつ', reading: 'まつ', ru: 'сосна' },
-          { jp: 'おもち', reading: 'おもち', ru: 'моти' }
+          { jp: '<ruby><rb>丸</rb><rt>まる</rt></ruby>い', reading: 'まるい', ru: 'круглый' },
+          { jp: '<ruby><rb>竹</rb><rt>たけ</rt></ruby>', reading: 'たけ', ru: 'бамбук' },
+          { jp: '<ruby><rb>松</rb><rt>まつ</rt></ruby>', reading: 'まつ', ru: 'сосна' },
+          { jp: 'お<ruby><rb>餅</rb><rt>もち</rt></ruby>', reading: 'おもち', ru: 'моти' }
         ]
       },
 
@@ -663,20 +671,22 @@
         id: 's6',
         headerTitle: '初詣',
         titleHtml: '<ruby><rb>初詣</rb><rt>はつもうで</rt></ruby>',
-        introHtml: 'じんじゃへ <ruby><rb>行</rb><rt>い</rt></ruby>って、おいのりします。',
+        introHtml: '<ruby><rb>神社</rb><rt>じんじゃ</rt></ruby>へ <ruby><rb>行</rb><rt>い</rt></ruby>って、おいのりします。',
         image: 'images/07_hatsumode.jpg',
         imageAlt: '初詣 (Hatsumode)',
         tasks: [
           {
             id: 's6-omikuji',
             kind: 'omikuji',
-            questionHtml: 'ボタンを おして おみくじを ひきましょう <span class="text-[#4E7C59] text-sm font-normal">(вытяните свой омикудзи)</span>'
+            questionHtml: 'ボタンを <ruby><rb>押</rb><rt>お</rt></ruby>して おみくじを <ruby><rb>引</rb><rt>ひ</rt></ruby>きましょう <span class="text-[#4E7C59] text-sm font-normal">(вытяните свой омикудзи)</span>'
           }
         ],
         dict: [
+          { jp: '<ruby><rb>神社</rb><rt>じんじゃ</rt></ruby>', reading: 'じんじゃ', ru: 'синтоистское святилище' },
           { jp: '<ruby><rb>行</rb><rt>い</rt></ruby>って', reading: 'いって', ru: 'пойдя' },
-          { jp: 'おいのりします', reading: 'おいのりします', ru: 'молиться' },
+          { jp: 'お<ruby><rb>祈</rb><rt>いの</rt></ruby>りします', reading: 'おいのりします', ru: 'молиться' },
           { jp: '<ruby><rb>初詣</rb><rt>はつもうで</rt></ruby>', reading: 'はつもうで', ru: 'первое посещение храма' },
+          { jp: '<ruby><rb>引</rb><rt>ひ</rt></ruby>きます', reading: 'ひきます', ru: 'тянуть, вытягивать' },
           { jp: 'おみくじ', reading: 'おみくじ', ru: 'бумажное предсказание' }
         ]
       },
@@ -686,16 +696,16 @@
         id: 's7',
         headerTitle: 'おせち・お雑煮',
         titleHtml: 'おせち・お<ruby><rb>雑煮</rb><rt>ぞうに</rt></ruby>',
-        introHtml: 'おしょうがつの とくべつな りょうりです。',
+        introHtml: 'お<ruby><rb>正月</rb><rt>しょうがつ</rt></ruby>の とくべつな <ruby><rb>料理</rb><rt>りょうり</rt></ruby>です。',
         image: 'images/08_osechi.jpg',
         imageAlt: 'おせち・お雑煮 (Osechi & Ozouni)',
         tasks: [
           {
             id: 's7-q1',
             kind: 'choice',
-            questionHtml: 'おしょうがつの りょうり じゃない ものは どれですか？',
+            questionHtml: 'お<ruby><rb>正月</rb><rt>しょうがつ</rt></ruby>の <ruby><rb>料理</rb><rt>りょうり</rt></ruby> じゃない ものは どれですか？',
             options: [
-              { label: 'おもち', correct: false },
+              { label: 'お<ruby><rb>餅</rb><rt>もち</rt></ruby>', correct: false },
               { label: 'えび', correct: false },
               { label: 'ハンバーガー', correct: true }
             ]
@@ -704,7 +714,8 @@
         dict: [
           { jp: 'お<ruby><rb>重箱</rb><rt>じゅうばこ</rt></ruby>', reading: 'おじゅうばこ', ru: 'многоярусная лаковая коробка' },
           { jp: 'お<ruby><rb>雑煮</rb><rt>ぞうに</rt></ruby>', reading: 'おぞうに', ru: 'суп с моти' },
-          { jp: 'えび', reading: 'えび', ru: 'креветка' },
+          { jp: '<ruby><rb>料理</rb><rt>りょうり</rt></ruby>', reading: 'りょうり', ru: 'блюдо, еда' },
+          { jp: 'えび（<ruby><rb>海老</rb><rt>えび</rt></ruby>）', reading: 'えび', ru: 'креветка' },
           { jp: '～じゃない', reading: '～じゃない', ru: 'не (является)' }
         ]
       },
@@ -714,7 +725,7 @@
         id: 's8',
         headerTitle: 'お年玉',
         titleHtml: 'お<ruby><rb>年玉</rb><rt>としだま</rt></ruby>',
-        introHtml: 'こどもに おかねを あげる しゅうかんです。',
+        introHtml: '<ruby><rb>子</rb><rt>こ</rt></ruby>どもに お<ruby><rb>金</rb><rt>かね</rt></ruby>を あげる <ruby><rb>習慣</rb><rt>しゅうかん</rt></ruby>です。',
         image: 'images/09_otoshidama.jpg',
         imageAlt: 'お年玉 (Otoshidama)',
         tasks: [
@@ -723,17 +734,19 @@
             kind: 'choice',
             questionHtml: 'お<ruby><rb>年玉</rb><rt>としだま</rt></ruby>は どうやって あげますか？',
             options: [
-              { label: 'ポチぶくろに いれて あげます', correct: true },
-              { label: 'そのまま てで あげます', correct: false },
-              { label: 'ビニールぶくろに いれます', correct: false }
+              { label: 'ポチ<ruby><rb>袋</rb><rt>ぶくろ</rt></ruby>に <ruby><rb>入</rb><rt>い</rt></ruby>れて あげます', correct: true },
+              { label: 'そのまま <ruby><rb>手</rb><rt>て</rt></ruby>で あげます', correct: false },
+              { label: 'ビニール<ruby><rb>袋</rb><rt>ぶくろ</rt></ruby>に <ruby><rb>入</rb><rt>い</rt></ruby>れます', correct: false }
             ]
           }
         ],
         dict: [
+          { jp: '<ruby><rb>子</rb><rt>こ</rt></ruby>ども', reading: 'こども', ru: 'ребёнок / дети' },
           { jp: 'ポチ<ruby><rb>袋</rb><rt>ぶくろ</rt></ruby>', reading: 'ぽちぶくろ', ru: 'маленький конверт для денег' },
           { jp: 'お<ruby><rb>金</rb><rt>かね</rt></ruby>', reading: 'おかね', ru: 'деньги' },
+          { jp: '<ruby><rb>手</rb><rt>て</rt></ruby>', reading: 'て', ru: 'рука' },
           { jp: 'どうやって', reading: 'どうやって', ru: 'каким образом' },
-          { jp: 'しゅうかん', reading: 'しゅうかん', ru: 'обычай' }
+          { jp: '<ruby><rb>習慣</rb><rt>しゅうかん</rt></ruby>', reading: 'しゅうかん', ru: 'обычай' }
         ]
       },
 
@@ -743,17 +756,16 @@
         type: 'final',
         headerTitle: 'ゲームクリア！',
         titleHtml: 'ゲームクリア！おめでとう！',
-        subtitleHtml: 'おしょうがつ ゲーム',
+        subtitleHtml: 'お<ruby><rb>正月</rb><rt>しょうがつ</rt></ruby> ゲーム',
         image: 'images/10_finale.jpg',
         imageAlt: 'ゲームクリア (Finale)',
         dict: [
           { jp: 'おめでとう', reading: 'おめでとう', ru: 'Поздравляю!' },
-          { jp: 'よい おとしを', reading: 'よいおとしを', ru: 'С наступающим Новым годом!' },
+          { jp: 'よい お<ruby><rb>年</rb><rt>とし</rt></ruby>を', reading: 'よいおとしを', ru: 'С наступающим Новым годом!' },
           { jp: 'ありがとう', reading: 'ありがとう', ru: 'Спасибо!' }
         ]
       }
     ];
-
     /* =========================================================================
        GAME STATE
        ========================================================================= */
