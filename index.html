@@ -540,7 +540,41 @@
         ]
       },
 
-      // Slide 3: 忘年会
+      // Slide 3: お正月飾り (перенесено к уборке)
+      {
+        id: 's2-kazari',
+        headerTitle: 'お正月飾り',
+        titleHtml: 'お<ruby><rb>正月</rb><rt>しょうがつ</rt></ruby><ruby><rb>飾</rb><rt>かざ</rt></ruby>り',
+        introHtml: '<ruby><rb>大掃除</rb><rt>おおそうじ</rt></ruby>が <ruby><rb>終</rb><rt>お</rt></ruby>わったら、<ruby><rb>家</rb><rt>いえ</rt></ruby>の <ruby><rb>前</rb><rt>まえ</rt></ruby>や <ruby><rb>中</rb><rt>なか</rt></ruby>に <ruby><rb>飾</rb><rt>かざ</rt></ruby>りを <ruby><rb>置</rb><rt>お</rt></ruby>きます。',
+        image: 'images/06_gantan.jpg',
+        imageAlt: 'お正月飾り (Decorations)',
+        tasks: [
+          {
+            id: 's5-match',
+            kind: 'match',
+            questionHtml: '<ruby><rb>飾</rb><rt>かざ</rt></ruby>りの <ruby><rb>名前</rb><rt>なまえ</rt></ruby>と <ruby><rb>説明</rb><rt>せつめい</rt></ruby>を <ruby><rb>合</rb><rt>あ</rt></ruby>わせましょう！ <span class="text-[#4E7C59] text-sm font-normal">(найди соответствия)</span>',
+            pairs: [
+              { id: 'kadomatsu', word: '<ruby><rb>門松</rb><rt>かどまつ</rt></ruby>', desc: '<ruby><rb>竹</rb><rt>たけ</rt></ruby>と <ruby><rb>松</rb><rt>まつ</rt></ruby>の <ruby><rb>飾</rb><rt>かざ</rt></ruby>り' },
+              { id: 'shimekazari', word: 'しめ<ruby><rb>飾</rb><rt>かざ</rt></ruby>り', desc: 'わらの <ruby><rb>飾</rb><rt>かざ</rt></ruby>り' },
+              { id: 'kagamimochi', word: '<ruby><rb>鏡餅</rb><rt>かがみもち</rt></ruby>', desc: '<ruby><rb>丸</rb><rt>まる</rt></ruby>い お<ruby><rb>餅</rb><rt>もち</rt></ruby>の <ruby><rb>飾</rb><rt>かざ</rt></ruby>り' }
+            ]
+          }
+        ],
+        dict: [
+          { jp: '<ruby><rb>家</rb><rt>いえ</rt></ruby>の<ruby><rb>前</rb><rt>まえ</rt></ruby>', reading: 'いえのまえ', ru: 'перед домом' },
+          { jp: '<ruby><rb>中</rb><rt>なか</rt></ruby>', reading: 'なか', ru: 'внутри' },
+          { jp: '<ruby><rb>置</rb><rt>お</rt></ruby>きます', reading: 'おきます', ru: 'ставить / класть' },
+          { jp: '<ruby><rb>飾</rb><rt>かざ</rt></ruby>り', reading: 'かざり', ru: 'украшение' },
+          { jp: '<ruby><rb>説明</rb><rt>せつめい</rt></ruby>', reading: 'せつめい', ru: 'объяснение, описание' },
+          { jp: 'わら', reading: 'わら', ru: 'солома' },
+          { jp: '<ruby><rb>丸</rb><rt>まる</rt></ruby>い', reading: 'まるい', ru: 'круглый' },
+          { jp: '<ruby><rb>竹</rb><rt>たけ</rt></ruby>', reading: 'たけ', ru: 'бамбук' },
+          { jp: '<ruby><rb>松</rb><rt>まつ</rt></ruby>', reading: 'まつ', ru: 'сосна' },
+          { jp: 'お<ruby><rb>餅</rb><rt>もち</rt></ruby>', reading: 'おもち', ru: 'моти' }
+        ]
+      },
+
+      // Slide 4: 忘年会
       {
         id: 's2',
         headerTitle: '忘年会',
@@ -571,7 +605,7 @@
         ]
       },
 
-      // Slide 4: 年賀状
+      // Slide 5: 年賀状
       {
         id: 's3',
         headerTitle: '年賀状',
@@ -602,7 +636,7 @@
         ]
       },
 
-      // Slide 5: 大晦日
+      // Slide 6: 大晦日
       {
         id: 's4',
         headerTitle: '大晦日',
@@ -632,46 +666,40 @@
         ]
       },
 
-      // Slide 6: 元旦
+      // Slide 7: 元旦 (утро 1 января и поздравление)
       {
-        id: 's5',
+        id: 's5-gantan',
         headerTitle: '元旦',
         titleHtml: '<ruby><rb>元旦</rb><rt>がんたん</rt></ruby>',
-        introHtml: '<ruby><rb>家</rb><rt>いえ</rt></ruby>の <ruby><rb>前</rb><rt>まえ</rt></ruby>や <ruby><rb>中</rb><rt>なか</rt></ruby>に <ruby><rb>飾</rb><rt>かざ</rt></ruby>りを <ruby><rb>置</rb><rt>お</rt></ruby>きます。',
-        image: 'images/06_gantan.jpg',
+        introHtml: '<ruby><rb>1月1日</rb><rt>いちがつついたち</rt></ruby> の <ruby><rb>朝</rb><rt>あさ</rt></ruby>です。<ruby><rb>新</rb><rt>あたら</rt></ruby>しい <ruby><rb>年</rb><rt>とし</rt></ruby>が <ruby><rb>始</rb><rt>はじ</rt></ruby>まります！',
+        image: 'images/01_cover.jpg',
         imageAlt: '元旦 (Gantan)',
         tasks: [
           {
-            id: 's5-match',
-            kind: 'match',
-            questionHtml: '<ruby><rb>飾</rb><rt>かざ</rt></ruby>りの <ruby><rb>名前</rb><rt>なまえ</rt></ruby>と <ruby><rb>説明</rb><rt>せつめい</rt></ruby>を <ruby><rb>合</rb><rt>あ</rt></ruby>わせましょう！ <span class="text-[#4E7C59] text-sm font-normal">(найди соответствия)</span>',
-            pairs: [
-              { id: 'kadomatsu', word: '<ruby><rb>門松</rb><rt>かどまつ</rt></ruby>', desc: '<ruby><rb>竹</rb><rt>たけ</rt></ruby>と <ruby><rb>松</rb><rt>まつ</rt></ruby>の <ruby><rb>飾</rb><rt>かざ</rt></ruby>り' },
-              { id: 'shimekazari', word: 'しめ<ruby><rb>飾</rb><rt>かざ</rt></ruby>り', desc: 'わらの <ruby><rb>飾</rb><rt>かざ</rt></ruby>り' },
-              { id: 'kagamimochi', word: '<ruby><rb>鏡餅</rb><rt>かがみもち</rt></ruby>', desc: '<ruby><rb>丸</rb><rt>まる</rt></ruby>い お<ruby><rb>餅</rb><rt>もち</rt></ruby>の <ruby><rb>飾</rb><rt>かざ</rt></ruby>り' }
+            id: 's5-q1',
+            kind: 'choice',
+            questionHtml: '<ruby><rb>1月1日</rb><rt>いちがつついたち</rt></ruby> に <ruby><rb>友</rb><rt>とも</rt></ruby>だちに <ruby><rb>会</rb><rt>あ</rt></ruby>ったら、なんと <ruby><rb>言</rb><rt>い</rt></ruby>いますか？',
+            options: [
+              { label: 'あけまして おめでとう！', correct: true },
+              { label: 'よい お<ruby><rb>年</rb><rt>とし</rt></ruby>を！', correct: false },
+              { label: 'おつかれさま！', correct: false }
             ]
           }
         ],
         dict: [
-          { jp: '<ruby><rb>家</rb><rt>いえ</rt></ruby>の<ruby><rb>前</rb><rt>まえ</rt></ruby>', reading: 'いえのまえ', ru: 'перед домом' },
-          { jp: '<ruby><rb>中</rb><rt>なか</rt></ruby>', reading: 'なか', ru: 'внутри' },
-          { jp: '<ruby><rb>置</rb><rt>お</rt></ruby>きます', reading: 'おきます', ru: 'ставить / класть' },
-          { jp: '<ruby><rb>飾</rb><rt>かざ</rt></ruby>り', reading: 'かざり', ru: 'украшение' },
-          { jp: '<ruby><rb>説明</rb><rt>せつめい</rt></ruby>', reading: 'せつめい', ru: 'объяснение, описание' },
-          { jp: 'わら', reading: 'わら', ru: 'солома' },
-          { jp: '<ruby><rb>丸</rb><rt>まる</rt></ruby>い', reading: 'まるい', ru: 'круглый' },
-          { jp: '<ruby><rb>竹</rb><rt>たけ</rt></ruby>', reading: 'たけ', ru: 'бамбук' },
-          { jp: '<ruby><rb>松</rb><rt>まつ</rt></ruby>', reading: 'まつ', ru: 'сосна' },
-          { jp: 'お<ruby><rb>餅</rb><rt>もち</rt></ruby>', reading: 'おもち', ru: 'моти' }
+          { jp: '<ruby><rb>元旦</rb><rt>がんたん</rt></ruby>', reading: 'がんたん', ru: 'утро 1 января' },
+          { jp: '<ruby><rb>始</rb><rt>はじ</rt></ruby>まります', reading: 'はじまります', ru: 'начинаться' },
+          { jp: '<ruby><rb>会</rb><rt>あ</rt></ruby>います', reading: 'あいます', ru: 'встречаться' },
+          { jp: 'よい お<ruby><rb>年</rb><rt>とし</rt></ruby>を', reading: 'よいおとしを', ru: 'с наступающим! (говорят в декабре)' }
         ]
       },
 
-      // Slide 7: 初詣
+      // Slide 8: 初詣
       {
         id: 's6',
         headerTitle: '初詣',
         titleHtml: '<ruby><rb>初詣</rb><rt>はつもうで</rt></ruby>',
-        introHtml: '<ruby><rb>神社</rb><rt>じんじゃ</rt></ruby>へ <ruby><rb>行</rb><rt>い</rt></ruby>って、おいのりします。',
+        introHtml: '<ruby><rb>神社</rb><rt>じんじゃ</rt></ruby>へ <ruby><rb>行</rb><rt>い</rt></ruby>って、お<ruby><rb>祈</rb><rt>いの</rt></ruby>りします。',
         image: 'images/07_hatsumode.jpg',
         imageAlt: '初詣 (Hatsumode)',
         tasks: [
@@ -691,7 +719,7 @@
         ]
       },
 
-      // Slide 8: おせち・お雑煮
+      // Slide 9: おせち・お雑煮
       {
         id: 's7',
         headerTitle: 'おせち・お雑煮',
@@ -720,7 +748,7 @@
         ]
       },
 
-      // Slide 9: お年玉
+      // Slide 10: お年玉
       {
         id: 's8',
         headerTitle: 'お年玉',
@@ -750,7 +778,7 @@
         ]
       },
 
-      // Slide 10: Finale
+      // Slide 11: Finale
       {
         id: 'final',
         type: 'final',
