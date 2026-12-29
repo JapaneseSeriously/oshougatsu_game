@@ -221,4 +221,1008 @@
     もういちど！
   </div>
 
-  <!-- Fixed Top Navigation Bar
+  <!-- Fixed Top Navigation Bar -->
+  <header class="sticky top-0 z-30 bg-[#FAF5EB]/95 backdrop-blur-md border-b border-[#E6D9C3] shadow-sm">
+    <div class="max-w-4xl mx-auto px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <!-- Progress Counter & Current Theme -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-8 h-8 shrink-0 rounded-full bg-[#C83E37] text-white flex items-center justify-center font-black text-sm shadow-sm">
+          正
+        </div>
+        <div class="flex flex-col min-w-0">
+          <div class="flex items-center gap-2">
+            <span id="progress-label" class="text-xs sm:text-sm font-black text-[#C83E37] leading-tight shrink-0">1 / 10</span>
+            <span id="header-slide-title" class="text-xs sm:text-sm font-bold text-[#2B3A55] truncate">お正月ゲーム</span>
+          </div>
+          <div class="w-28 sm:w-40 h-2 bg-[#E8DCC8] rounded-full overflow-hidden mt-0.5">
+            <div id="progress-bar" class="h-full bg-gradient-to-r from-[#D4A853] to-[#C83E37] rounded-full transition-all duration-500" style="width: 10%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Controls: Furigana, Glossary, Audio -->
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <button id="btn-furigana" onclick="toggleFurigana()"
+          class="jp-btn px-2.5 sm:px-3 py-1.5 rounded-xl border-2 border-[#DFD2BC] bg-white text-xs sm:text-sm font-bold text-[#2B3A55] flex items-center gap-1 hover:border-[#D4A853]">
+          <span>ふりがな</span>
+          <span id="furigana-state" class="px-1.5 py-0.5 rounded-md text-[11px] bg-[#E8DCC8] text-[#2D2926]">OFF</span>
+        </button>
+
+        <button id="btn-dict" onclick="openDictionary()"
+          class="jp-btn px-2.5 sm:px-3 py-1.5 rounded-xl border-2 border-[#4E7C59] bg-[#EAF4EC] text-xs sm:text-sm font-bold text-[#214B2B] flex items-center gap-1 hover:bg-[#dcefe0]">
+          <span>📖</span>
+          <span>ことば</span>
+        </button>
+
+        <div class="flex items-center gap-1.5 bg-white border-2 border-[#DFD2BC] rounded-xl px-2 py-1">
+          <button id="btn-bgm" onclick="toggleBgm()"
+            class="jp-btn text-xs sm:text-sm font-bold text-[#C83E37] flex items-center gap-1 px-1"
+            title="BGM Play / Pause">
+            <span id="bgm-icon">♪</span>
+            <span id="bgm-state" class="text-[11px] text-[#2D2926]">OFF</span>
+          </button>
+          <input id="bgm-volume" type="range" min="0" max="1" step="0.05" value="0.25"
+            oninput="updateVolume(this.value)"
+            class="w-12 sm:w-16 h-1.5 cursor-pointer"
+            aria-label="Volume" />
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Slide Area -->
+  <main class="flex-1 max-w-4xl w-full mx-auto px-3 sm:px-5 py-5 sm:py-7 flex flex-col justify-center">
+    <div id="slide-container" class="washi-card p-5 sm:p-8 relative overflow-hidden">
+      <!-- Dynamic slide content renders here -->
+    </div>
+
+    <!-- Bottom Navigation -->
+    <div id="nav-footer" class="mt-5 flex items-center justify-between min-h-[52px]">
+      <button id="btn-prev" onclick="prevSlide()"
+        class="jp-btn px-4 py-2.5 rounded-2xl bg-white border-2 border-[#DFD2BC] text-[#2B3A55] font-bold text-sm sm:text-base shadow-sm hidden">
+        ← もどる
+      </button>
+      <div class="flex-1"></div>
+      <div id="next-wrap" class="hidden pop-in">
+        <button id="btn-next" onclick="nextSlide()"
+          class="jp-btn primary-btn px-6 py-2.5 rounded-2xl font-bold text-base sm:text-lg flex items-center gap-2">
+          <span>つぎへ</span>
+          <span>→</span>
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Vocabulary Glossary Modal -->
+  <div id="dict-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#2D2926]/50 backdrop-blur-sm" onclick="closeDictionaryOnBackdrop(event)">
+    <div class="washi-card w-full max-w-md max-h-[85vh] flex flex-col overflow-hidden pop-in">
+      <div class="bg-[#2B3A55] text-white px-5 py-3.5 flex items-center justify-between">
+        <div class="flex items-center gap-2 font-bold text-lg">
+          <span>📖</span>
+          <span id="dict-title">ことば</span>
+        </div>
+        <button onclick="closeDictionary()" class="jp-btn w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center font-bold">
+          ✕
+        </button>
+      </div>
+      <div id="dict-list" class="p-4 sm:p-5 overflow-y-auto space-y-2.5"></div>
+      <div class="px-5 py-3 bg-[#F0E6D3]/60 border-t border-[#E8DCC8] text-right">
+        <button onclick="closeDictionary()" class="jp-btn px-4 py-1.5 rounded-xl bg-[#2B3A55] text-white text-sm font-bold">
+          とじる
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       SOUND ENGINE (Web Audio API SFX + ozouni.mp3 with Koto Fallback)
+       ========================================================================= */
+    let audioCtx = null;
+    let bgmEnabled = false;
+    let bgmVolume = 0.25;
+    let kotoTimer = null;
+    let useKotoFallback = false;
+    const bgmAudio = document.getElementById('bgm');
+    bgmAudio.volume = bgmVolume;
+
+    function ensureAudioCtx() {
+      try {
+        if (!audioCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) audioCtx = new AC();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(function () {});
+        }
+      } catch (e) {}
+    }
+
+    function playTone(freq, duration, type, gainVal, delay) {
+      duration = duration || 0.18;
+      type = type || 'sine';
+      gainVal = gainVal || 0.12;
+      delay = delay || 0;
+      ensureAudioCtx();
+      if (!audioCtx) return;
+      try {
+        const now = audioCtx.currentTime + delay;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(gainVal, now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + duration + 0.02);
+      } catch (e) {}
+    }
+
+    function sfxClick() { playTone(620, 0.08, 'triangle', 0.08); }
+    function sfxCorrect() {
+      playTone(587.33, 0.18, 'triangle', 0.14, 0);
+      playTone(880.0, 0.35, 'sine', 0.16, 0.12);
+    }
+    function sfxWrong() {
+      playTone(240, 0.16, 'sawtooth', 0.05, 0);
+      playTone(195, 0.22, 'sawtooth', 0.04, 0.12);
+    }
+    function sfxBell() {
+      playTone(1046.5, 0.55, 'sine', 0.12, 0);
+      playTone(1567.98, 0.45, 'triangle', 0.08, 0.03);
+      playTone(2093.0, 0.3, 'sine', 0.05, 0.05);
+    }
+    function sfxUnlock() {
+      playTone(523.25, 0.14, 'triangle', 0.1, 0);
+      playTone(659.25, 0.14, 'triangle', 0.1, 0.08);
+      playTone(783.99, 0.28, 'sine', 0.12, 0.16);
+    }
+    function sfxFanfare() {
+      const notes = [523.25, 659.25, 783.99, 1046.5, 783.99, 1046.5];
+      const delays = [0, 0.12, 0.24, 0.38, 0.58, 0.72];
+      notes.forEach(function (n, i) {
+        playTone(n, i === notes.length - 1 ? 0.65 : 0.2, 'triangle', 0.14, delays[i]);
+      });
+    }
+
+    const kotoNotes = [293.66, 329.63, 440.0, 466.16, 587.33, 440.0, 329.63, 293.66, 349.23, 440.0, 587.33, 659.25];
+    let kotoStep = 0;
+
+    function startKotoFallback() {
+      stopKotoFallback();
+      if (!bgmEnabled) return;
+      kotoTimer = setInterval(function () {
+        if (!bgmEnabled) return;
+        const note = kotoNotes[kotoStep % kotoNotes.length];
+        playTone(note, 1.1, 'triangle', Math.max(0.02, bgmVolume * 0.18));
+        kotoStep++;
+      }, 950);
+    }
+
+    function stopKotoFallback() {
+      if (kotoTimer) {
+        clearInterval(kotoTimer);
+        kotoTimer = null;
+      }
+    }
+
+    function updateBgmUI() {
+      const stateEl = document.getElementById('bgm-state');
+      if (stateEl) stateEl.textContent = bgmEnabled ? 'ON' : 'OFF';
+    }
+
+    function tryStartBgm() {
+      ensureAudioCtx();
+      bgmEnabled = true;
+      bgmAudio.volume = bgmVolume;
+      updateBgmUI();
+
+      if (!useKotoFallback) {
+        try {
+          const p = bgmAudio.play();
+          if (p !== undefined) {
+            p.then(function () { stopKotoFallback(); })
+             .catch(function () { useKotoFallback = true; startKotoFallback(); });
+          }
+        } catch (e) {
+          useKotoFallback = true;
+          startKotoFallback();
+        }
+      } else {
+        startKotoFallback();
+      }
+    }
+
+    function stopBgm() {
+      bgmEnabled = false;
+      try { bgmAudio.pause(); } catch (e) {}
+      stopKotoFallback();
+      updateBgmUI();
+    }
+
+    function toggleBgm() {
+      sfxClick();
+      if (bgmEnabled) stopBgm();
+      else tryStartBgm();
+    }
+
+    function updateVolume(val) {
+      bgmVolume = parseFloat(val);
+      bgmAudio.volume = bgmVolume;
+    }
+
+    bgmAudio.addEventListener('error', function () {
+      useKotoFallback = true;
+      if (bgmEnabled) startKotoFallback();
+    });
+
+    /* =========================================================================
+       TOAST HELPER
+       ========================================================================= */
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      el.classList.add('pop-in');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () {
+        el.classList.add('hidden');
+      }, 1500);
+    }
+
+    /* =========================================================================
+       POSTCARD IMAGE HELPER (Graceful fallback placeholder)
+       ========================================================================= */
+    function renderPostcardImage(imagePath, altText) {
+      return '<div class="postcard-frame">' +
+        '<img src="' + imagePath + '" alt="' + altText + '" class="postcard-img" ' +
+        'onerror="this.style.display=\'none\'; this.nextElementSibling.style.display=\'flex\';" />' +
+        '<div class="postcard-fallback">' +
+        '<div class="text-3xl mb-1.5">🎍</div>' +
+        '<div class="font-bold text-sm sm:text-base">' + altText + '</div>' +
+        '<div class="text-xs mt-1 px-2.5 py-0.5 rounded-full bg-white border border-[#D4A853] font-mono text-[#C83E37]">' + imagePath + '</div>' +
+        '</div>' +
+        '</div>';
+    }
+
+    /* =========================================================================
+       SLIDE DATA (All 10 Slides with Upgraded N5 Tasks)
+       ========================================================================= */
+    const SLIDES = [
+      // Slide 1: Cover
+      {
+        id: 'cover',
+        type: 'cover',
+        headerTitle: 'お正月ゲーム',
+        titleHtml: 'お<ruby><rb>正月</rb><rt>しょうがつ</rt></ruby>ゲーム',
+        subtitleHtml: 'たのしい にほんの おしょうがつ (JLPT N5)',
+        image: 'images/01_cover.jpg',
+        imageAlt: 'お正月 (Fuji & Kadomatsu)',
+        dict: [
+          { jp: 'お<ruby><rb>正月</rb><rt>しょうがつ</rt></ruby>', reading: 'осёгацу', ru: 'японский Новый год' }
+        ]
+      },
+
+      // Slide 2: 大掃除
+      {
+        id: 's1',
+        headerTitle: '大掃除',
+        titleHtml: '<ruby><rb>大掃除</rb><rt>おおそうじ</rt></ruby>',
+        introHtml: '<ruby><rb>新</rb><rt>あたら</rt></ruby>しい としを むかえる ために、<ruby><rb>家</rb><rt>いえ</rt></ruby>を きれいに します。',
+        image: 'images/02_oosouji.jpg',
+        imageAlt: '大掃除 (Oosouji)',
+        tasks: [
+          {
+            id: 's1-q1',
+            kind: 'choice',
+            questionHtml: '<ruby><rb>大掃除</rb><rt>おおそうじ</rt></ruby>は いつ しますか？',
+            options: [
+              { label: '12がつ の おわり', correct: true },
+              { label: '1がつ の はじめ', correct: false },
+              { label: '8がつ の なつ', correct: false }
+            ]
+          }
+        ],
+        dict: [
+          { jp: '～ために', reading: '～тамэни', ru: 'чтобы' },
+          { jp: '<ruby><rb>家</rb><rt>いえ</rt></ruby>', reading: 'いえ', ru: 'дом' },
+          { jp: '<ruby><rb>新</rb><rt>あたら</rt></ruby>しい', reading: 'あたらしい', ru: 'новый' },
+          { jp: '<ruby><rb>大掃除</rb><rt>おおそうじ</rt></ruby>', reading: 'おおそうじ', ru: 'генеральная уборка' },
+          { jp: 'おわり', reading: 'おわり', ru: 'конец' },
+          { jp: 'はじめ', reading: 'はじめ', ru: 'начало' }
+        ]
+      },
+
+      // Slide 3: 忘年会
+      {
+        id: 's2',
+        headerTitle: '忘年会',
+        titleHtml: '<ruby><rb>忘年会</rb><rt>ぼうねんかい</rt></ruby>',
+        introHtml: '<ruby><rb>会社</rb><rt>かいしゃ</rt></ruby>の <ruby><rb>人</rb><rt>ひと</rt></ruby>や <ruby><rb>友</rb><rt>とも</rt></ruby>だちと おいしい ものを <ruby><rb>食</rb><rt>た</rt></ruby>べます。',
+        image: 'images/03_bounenkai.jpg',
+        imageAlt: '忘年会 (Bounenkai)',
+        tasks: [
+          {
+            id: 's2-q1',
+            kind: 'choice',
+            questionHtml: '<ruby><rb>忘年会</rb><rt>ぼうねんかい</rt></ruby>で <ruby><rb>友</rb><rt>とも</rt></ruby>だちに なんと <ruby><rb>言</rb><rt>い</rt></ruby>いますか？',
+            options: [
+              { label: '1ねんかん、おつかれさま！', correct: true },
+              { label: 'あけまして おめでとう！', correct: false },
+              { label: 'おたんじょうび おめでとう！', correct: false }
+            ]
+          }
+        ],
+        dict: [
+          { jp: '<ruby><rb>会社</rb><rt>かいしゃ</rt></ruby>', reading: 'かいしゃ', ru: 'компания' },
+          { jp: '<ruby><rb>人</rb><rt>ひと</rt></ruby>', reading: 'ひと', ru: 'человек / люди' },
+          { jp: '<ruby><rb>友</rb><rt>とも</rt></ruby>だち', reading: 'ともだち', ru: 'друг' },
+          { jp: '<ruby><rb>食</rb><rt>た</rt></ruby>べます', reading: 'たべます', ru: 'есть' },
+          { jp: '<ruby><rb>言</rb><rt>い</rt></ruby>います', reading: 'いいます', ru: 'говорить' },
+          { jp: 'おつかれさま', reading: 'おつかれさま', ru: 'спасибо за труд / молодец!' }
+        ]
+      },
+
+      // Slide 4: 年賀状
+      {
+        id: 's3',
+        headerTitle: '年賀状',
+        titleHtml: '<ruby><rb>年賀状</rb><rt>ねんがじょう</rt></ruby>',
+        introHtml: 'としの はじめに <ruby><rb>届</rb><rt>とど</rt></ruby>くように おくる てがみです。',
+        image: 'images/04_nengajou.jpg',
+        imageAlt: '年賀状 (Nengajou)',
+        tasks: [
+          {
+            id: 's3-q1',
+            kind: 'choice',
+            questionHtml: '1がつ 1にちに とどくように、いつ ポストに いれますか？',
+            options: [
+              { label: '12がつ 25にち ごろまで', correct: true },
+              { label: '1がつ 1にち の あさ', correct: false },
+              { label: '1がつ 10にち ごろ', correct: false }
+            ]
+          }
+        ],
+        dict: [
+          { jp: '<ruby><rb>年賀状</rb><rt>ねんがじょう</rt></ruby>', reading: 'ねんがじょう', ru: 'новогодняя открытка' },
+          { jp: '<ruby><rb>届</rb><rt>とど</rt></ruby>きます', reading: 'とどきます', ru: 'доходить, быть доставленным' },
+          { jp: 'ポストに いれます', reading: 'ぽすとにいれます', ru: 'опустить в почтовый ящик' },
+          { jp: '～ごろまで', reading: '～ごろまで', ru: 'примерно до' }
+        ]
+      },
+
+      // Slide 5: 大晦日
+      {
+        id: 's4',
+        headerTitle: '大晦日',
+        titleHtml: '<ruby><rb>大晦日</rb><rt>おおみそか</rt></ruby>',
+        introHtml: '12がつ 31にちに <ruby><rb>長</rb><rt>なが</rt></ruby>い そばを <ruby><rb>食</rb><rt>た</rt></ruby>べます。',
+        image: 'images/05_oomisoka.jpg',
+        imageAlt: '大晦日 (Oomisoka)',
+        tasks: [
+          {
+            id: 's4-q1',
+            kind: 'choice',
+            questionHtml: '<ruby><rb>除夜</rb><rt>じょや</rt></ruby>の<ruby><rb>鐘</rb><rt>かね</rt></ruby>は なんかい ならしますか？',
+            explanationRu: 'В буддизме считается, что у человека есть 108 земных страстей и желаний (ぼんのう). С каждым ударом колокола одна из них уходит, чтобы встретить Новый год с чистым сердцем.',
+            options: [
+              { label: '10', correct: false },
+              { label: '108', correct: true },
+              { label: '365', correct: false }
+            ]
+          }
+        ],
+        dict: [
+          { jp: '<ruby><rb>食</rb><rt>た</rt></ruby>べます', reading: 'たべます', ru: 'есть' },
+          { jp: '<ruby><rb>長</rb><rt>なが</rt></ruby>い', reading: 'ながい', ru: 'длинный' },
+          { jp: '<ruby><rb>除夜</rb><rt>じょや</rt></ruby>の<ruby><rb>鐘</rb><rt>かね</rt></ruby>', reading: 'じょやのかね', ru: 'новогодний колокол' },
+          { jp: 'ならします', reading: 'ならします', ru: 'звонить (в колокол)' }
+        ]
+      },
+
+      // Slide 6: 元旦
+      {
+        id: 's5',
+        headerTitle: '元旦',
+        titleHtml: '<ruby><rb>元旦</rb><rt>がんたん</rt></ruby>',
+        introHtml: '<ruby><rb>家</rb><rt>いえ</rt></ruby>の <ruby><rb>前</rb><rt>まえ</rt></ruby>や <ruby><rb>中</rb><rt>なか</rt></ruby>に かざりを おきます。',
+        image: 'images/06_gantan.jpg',
+        imageAlt: '元旦 (Gantan)',
+        tasks: [
+          {
+            id: 's5-match',
+            kind: 'match',
+            questionHtml: 'かざりの なまえと せつめいを あわせましょう！ <span class="text-[#4E7C59] text-sm font-normal">(найди соответствия)</span>',
+            pairs: [
+              { id: 'kadomatsu', word: '<ruby><rb>門松</rb><rt>かどまつ</rt></ruby>', desc: 'たけと まつ の かざり' },
+              { id: 'shimekazari', word: 'しめ<ruby><rb>飾</rb><rt>かざ</rt></ruby>り', desc: 'わら の かざり' },
+              { id: 'kagamimochi', word: '<ruby><rb>鏡餅</rb><rt>かがみもち</rt></ruby>', desc: 'まるい おもち の かざり' }
+            ]
+          }
+        ],
+        dict: [
+          { jp: '<ruby><rb>家</rb><rt>いえ</rt></ruby>の<ruby><rb>前</rb><rt>まえ</rt></ruby>', reading: 'いえのまえ', ru: 'перед домом' },
+          { jp: '<ruby><rb>中</rb><rt>なか</rt></ruby>', reading: 'なか', ru: 'внутри' },
+          { jp: 'おきます', reading: 'おきます', ru: 'ставить / класть' },
+          { jp: 'かざり', reading: 'かざり', ru: 'украшение' },
+          { jp: 'わら', reading: 'わら', ru: 'солома' },
+          { jp: 'まるい', reading: 'まるい', ru: 'круглый' },
+          { jp: 'たけ', reading: 'たけ', ru: 'бамбук' },
+          { jp: 'まつ', reading: 'まつ', ru: 'сосна' },
+          { jp: 'おもち', reading: 'おもち', ru: 'моти' }
+        ]
+      },
+
+      // Slide 7: 初詣
+      {
+        id: 's6',
+        headerTitle: '初詣',
+        titleHtml: '<ruby><rb>初詣</rb><rt>はつもうで</rt></ruby>',
+        introHtml: 'じんじゃへ <ruby><rb>行</rb><rt>い</rt></ruby>って、おいのりします。',
+        image: 'images/07_hatsumode.jpg',
+        imageAlt: '初詣 (Hatsumode)',
+        tasks: [
+          {
+            id: 's6-omikuji',
+            kind: 'omikuji',
+            questionHtml: 'ボタンを おして おみくじを ひきましょう <span class="text-[#4E7C59] text-sm font-normal">(вытяните свой омикудзи)</span>'
+          }
+        ],
+        dict: [
+          { jp: '<ruby><rb>行</rb><rt>い</rt></ruby>って', reading: 'いって', ru: 'пойдя' },
+          { jp: 'おいのりします', reading: 'おいのりします', ru: 'молиться' },
+          { jp: '<ruby><rb>初詣</rb><rt>はつもうで</rt></ruby>', reading: 'はつもうで', ru: 'первое посещение храма' },
+          { jp: 'おみくじ', reading: 'おみくじ', ru: 'бумажное предсказание' }
+        ]
+      },
+
+      // Slide 8: おせち・お雑煮
+      {
+        id: 's7',
+        headerTitle: 'おせち・お雑煮',
+        titleHtml: 'おせち・お<ruby><rb>雑煮</rb><rt>ぞうに</rt></ruby>',
+        introHtml: 'おしょうがつの とくべつな りょうりです。',
+        image: 'images/08_osechi.jpg',
+        imageAlt: 'おせち・お雑煮 (Osechi & Ozouni)',
+        tasks: [
+          {
+            id: 's7-q1',
+            kind: 'choice',
+            questionHtml: 'おしょうがつの りょうり じゃない ものは どれですか？',
+            options: [
+              { label: 'おもち', correct: false },
+              { label: 'えび', correct: false },
+              { label: 'ハンバーガー', correct: true }
+            ]
+          }
+        ],
+        dict: [
+          { jp: 'お<ruby><rb>重箱</rb><rt>じゅうばこ</rt></ruby>', reading: 'おじゅうばこ', ru: 'многоярусная лаковая коробка' },
+          { jp: 'お<ruby><rb>雑煮</rb><rt>ぞうに</rt></ruby>', reading: 'おぞうに', ru: 'суп с моти' },
+          { jp: 'えび', reading: 'えび', ru: 'креветка' },
+          { jp: '～じゃない', reading: '～じゃない', ru: 'не (является)' }
+        ]
+      },
+
+      // Slide 9: お年玉
+      {
+        id: 's8',
+        headerTitle: 'お年玉',
+        titleHtml: 'お<ruby><rb>年玉</rb><rt>としだま</rt></ruby>',
+        introHtml: 'こどもに おかねを あげる しゅうかんです。',
+        image: 'images/09_otoshidama.jpg',
+        imageAlt: 'お年玉 (Otoshidama)',
+        tasks: [
+          {
+            id: 's8-q1',
+            kind: 'choice',
+            questionHtml: 'お<ruby><rb>年玉</rb><rt>としだま</rt></ruby>は どうやって あげますか？',
+            options: [
+              { label: 'ポチぶくろに いれて あげます', correct: true },
+              { label: 'そのまま てで あげます', correct: false },
+              { label: 'ビニールぶくろに いれます', correct: false }
+            ]
+          }
+        ],
+        dict: [
+          { jp: 'ポチ<ruby><rb>袋</rb><rt>ぶくろ</rt></ruby>', reading: 'ぽちぶくろ', ru: 'маленький конверт для денег' },
+          { jp: 'お<ruby><rb>金</rb><rt>かね</rt></ruby>', reading: 'おかね', ru: 'деньги' },
+          { jp: 'どうやって', reading: 'どうやって', ru: 'каким образом' },
+          { jp: 'しゅうかん', reading: 'しゅうかん', ru: 'обычай' }
+        ]
+      },
+
+      // Slide 10: Finale
+      {
+        id: 'final',
+        type: 'final',
+        headerTitle: 'ゲームクリア！',
+        titleHtml: 'ゲームクリア！おめでとう！',
+        subtitleHtml: 'おしょうがつ ゲーム',
+        image: 'images/10_finale.jpg',
+        imageAlt: 'ゲームクリア (Finale)',
+        dict: [
+          { jp: 'おめでとう', reading: 'おめでとう', ru: 'Поздравляю!' },
+          { jp: 'よい おとしを', reading: 'よいおとしを', ru: 'С наступающим Новым годом!' },
+          { jp: 'ありがとう', reading: 'ありがとう', ru: 'Спасибо!' }
+        ]
+      }
+    ];
+
+    /* =========================================================================
+       GAME STATE
+       ========================================================================= */
+    let currentIndex = 0;
+    let furiganaOn = false;
+    const taskDone = {};
+    let selectedWordId = null;
+    const matchedPairs = {};
+
+    const omikujiResults = [
+      { rank: '<ruby><rb>大吉</rb><rt>だいきち</rt></ruby>', msg: 'ことしは とても いい としに なります！', ru: 'Большая удача! Этот год будет замечательным.', color: '#C83E37' },
+      { rank: '<ruby><rb>中吉</rb><rt>ちゅうきち</rt></ruby>', msg: 'たのしい ことが たくさん あります。', ru: 'Средняя удача! Впереди много радостных событий.', color: '#D4A853' },
+      { rank: '<ruby><rb>小吉</rb><rt>しょうきち</rt></ruby>', msg: 'ちいさい しあわせが きますよ。', ru: 'Малая удача! Вас ждут приятные мелочи.', color: '#2B3A55' },
+      { rank: '<ruby><rb>吉</rb><rt>きち</rt></ruby>', msg: 'にほんごが もっと じょうずに なります！', ru: 'Удача! Ваш японский станет ещё лучше.', color: '#4E7C59' }
+    ];
+
+    /* =========================================================================
+       TOGGLES: FURIGANA & GLOSSARY
+       ========================================================================= */
+    function toggleFurigana() {
+      sfxClick();
+      furiganaOn = !furiganaOn;
+      document.body.classList.toggle('hide-furigana', !furiganaOn);
+      const badge = document.getElementById('furigana-state');
+      badge.textContent = furiganaOn ? 'ON' : 'OFF';
+      badge.className = furiganaOn
+        ? 'px-1.5 py-0.5 rounded-md text-[11px] bg-[#C83E37] text-white'
+        : 'px-1.5 py-0.5 rounded-md text-[11px] bg-[#E8DCC8] text-[#2D2926]';
+    }
+
+    function openDictionary() {
+      sfxClick();
+      const slide = SLIDES[currentIndex];
+      const modal = document.getElementById('dict-modal');
+      const title = document.getElementById('dict-title');
+      const list = document.getElementById('dict-list');
+
+      title.innerHTML = 'ことば・' + slide.titleHtml;
+      list.innerHTML = slide.dict.map(function (item) {
+        return '<div class="flex items-center justify-between gap-3 bg-white border border-[#E8DCC8] rounded-2xl px-4 py-3 shadow-sm">' +
+          '<div>' +
+          '<div class="text-lg font-bold text-[#2D2926] leading-snug">' + item.jp + '</div>' +
+          '<div class="text-xs text-[#C83E37] font-medium">' + item.reading + '</div>' +
+          '</div>' +
+          '<div class="text-right text-sm font-bold text-[#2B3A55]">' + item.ru + '</div>' +
+          '</div>';
+      }).join('');
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeDictionary() {
+      sfxClick();
+      const modal = document.getElementById('dict-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function closeDictionaryOnBackdrop(e) {
+      if (e.target.id === 'dict-modal') closeDictionary();
+    }
+
+    /* =========================================================================
+       NAVIGATION & PROGRESS
+       ========================================================================= */
+    function updateHeader() {
+      const total = SLIDES.length;
+      const step = currentIndex + 1;
+      document.getElementById('progress-label').textContent = step + ' / ' + total;
+      document.getElementById('header-slide-title').textContent = SLIDES[currentIndex].headerTitle || '';
+      document.getElementById('progress-bar').style.width = Math.round((step / total) * 100) + '%';
+
+      const prevBtn = document.getElementById('btn-prev');
+      if (currentIndex > 0 && currentIndex < SLIDES.length - 1) {
+        prevBtn.classList.remove('hidden');
+      } else {
+        prevBtn.classList.add('hidden');
+      }
+    }
+
+    function checkSlideComplete() {
+      const slide = SLIDES[currentIndex];
+      const nextWrap = document.getElementById('next-wrap');
+      if (!slide.tasks) {
+        nextWrap.classList.add('hidden');
+        return;
+      }
+      const allDone = slide.tasks.every(function (t) { return !!taskDone[t.id]; });
+      if (allDone) {
+        if (nextWrap.classList.contains('hidden')) sfxUnlock();
+        nextWrap.classList.remove('hidden');
+      } else {
+        nextWrap.classList.add('hidden');
+      }
+    }
+
+    function startGame() {
+      tryStartBgm();
+      sfxUnlock();
+      currentIndex = 1;
+      renderSlide();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function nextSlide() {
+      sfxClick();
+      if (currentIndex < SLIDES.length - 1) {
+        currentIndex++;
+        renderSlide();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function prevSlide() {
+      sfxClick();
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderSlide();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function restartGame() {
+      sfxClick();
+      Object.keys(taskDone).forEach(function (k) { delete taskDone[k]; });
+      Object.keys(matchedPairs).forEach(function (k) { delete matchedPairs[k]; });
+      selectedWordId = null;
+      stopConfetti();
+      currentIndex = 0;
+      renderSlide();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function showFarewell() {
+      sfxBell();
+      stopConfetti();
+      const existing = document.getElementById('farewell-overlay');
+      if (existing) existing.remove();
+      const overlay = document.createElement('div');
+      overlay.id = 'farewell-overlay';
+      overlay.className = 'fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#2D2926]/65 backdrop-blur-sm pop-in';
+      overlay.innerHTML =
+        '<div class="washi-card w-full max-w-sm p-8 text-center space-y-4">' +
+        '<div class="text-5xl">🎍</div>' +
+        '<h3 class="text-3xl font-black text-[#C83E37]">よい おとしを！</h3>' +
+        '<p class="text-xl font-bold text-[#2B3A55]">ありがとう！</p>' +
+        '<p class="text-sm text-[#6B6258]">С наступающим Новым годом!</p>' +
+        '<button onclick="document.getElementById(\'farewell-overlay\').remove(); restartGame();" ' +
+        'class="jp-btn primary-btn mt-2 px-6 py-2.5 rounded-2xl text-base font-bold">' +
+        'もういちど あそぶ' +
+        '</button>' +
+        '</div>';
+      document.body.appendChild(overlay);
+    }
+
+    /* =========================================================================
+       TASK HANDLERS
+       ========================================================================= */
+    function handleChoice(taskId, optIndex, btnEl) {
+      if (taskDone[taskId]) return;
+      const slide = SLIDES[currentIndex];
+      const task = slide.tasks.find(function (t) { return t.id === taskId; });
+      const opt = task.options[optIndex];
+      const feedback = document.getElementById('fb-' + taskId);
+
+      if (opt.correct) {
+        sfxCorrect();
+        taskDone[taskId] = true;
+        btnEl.classList.remove('wrong');
+        btnEl.classList.add('correct');
+        btnEl.parentElement.querySelectorAll('button').forEach(function (b) { b.disabled = true; });
+        if (feedback) {
+          feedback.innerHTML = '<span class="text-[#4E7C59] font-bold pop-in inline-block">◯ せいかい！</span>';
+        }
+        if (task.explanationRu) {
+          const expBox = document.getElementById('exp-' + taskId);
+          if (expBox) {
+            expBox.classList.remove('hidden');
+            expBox.classList.add('pop-in');
+          }
+        }
+        checkSlideComplete();
+      } else {
+        sfxWrong();
+        btnEl.classList.remove('wrong');
+        void btnEl.offsetWidth;
+        btnEl.classList.add('wrong');
+        if (feedback) {
+          feedback.innerHTML = '<span class="text-[#C83E37] font-bold">✕ もういちど！</span>';
+        }
+        showToast('もういちど！');
+      }
+    }
+
+    function selectMatchWord(wordId) {
+      if (matchedPairs[wordId]) return;
+      sfxClick();
+      selectedWordId = wordId;
+      document.querySelectorAll('.match-word-btn').forEach(function (btn) {
+        btn.classList.remove('selected');
+        if (btn.getAttribute('data-id') === wordId) btn.classList.add('selected');
+      });
+    }
+
+    function selectMatchDesc(descId, descBtn) {
+      if (matchedPairs[descId]) return;
+      const feedback = document.getElementById('fb-s5-match');
+      if (!selectedWordId) {
+        if (feedback) {
+          feedback.innerHTML = '<span class="text-[#2B3A55] font-bold">さきに なまえを えらんでね！</span>';
+        }
+        return;
+      }
+
+      if (selectedWordId === descId) {
+        sfxCorrect();
+        matchedPairs[descId] = true;
+        const wordBtn = document.querySelector('.match-word-btn[data-id="' + descId + '"]');
+        if (wordBtn) {
+          wordBtn.classList.remove('selected');
+          wordBtn.classList.add('correct');
+          wordBtn.disabled = true;
+        }
+        descBtn.classList.add('correct');
+        descBtn.disabled = true;
+        selectedWordId = null;
+
+        if (Object.keys(matchedPairs).length === 3) {
+          taskDone['s5-match'] = true;
+          if (feedback) {
+            feedback.innerHTML = '<span class="text-[#4E7C59] font-bold pop-in inline-block">◯ ぜんぶ せいかい！</span>';
+          }
+          checkSlideComplete();
+        } else if (feedback) {
+          feedback.innerHTML = '<span class="text-[#4E7C59] font-bold">◯ せいかい！ つぎも やろう！</span>';
+        }
+      } else {
+        sfxWrong();
+        descBtn.classList.remove('wrong');
+        void descBtn.offsetWidth;
+        descBtn.classList.add('wrong');
+        setTimeout(function () { descBtn.classList.remove('wrong'); }, 500);
+        if (feedback) {
+          feedback.innerHTML = '<span class="text-[#C83E37] font-bold">✕ もういちど！</span>';
+        }
+        showToast('もういちど！');
+      }
+    }
+
+    function drawOmikuji() {
+      sfxBell();
+      const box = document.getElementById('omikuji-result');
+      const pick = omikujiResults[Math.floor(Math.random() * omikujiResults.length)];
+      box.innerHTML =
+        '<div class="pop-in bg-white border-2 border-[#D4A853] rounded-2xl p-4 text-center shadow-sm mt-3">' +
+        '<div class="text-2xl sm:text-3xl font-black" style="color:' + pick.color + '">' + pick.rank + '</div>' +
+        '<div class="text-sm sm:text-base font-bold text-[#2D2926] mt-1">' + pick.msg + '</div>' +
+        '<div class="text-xs sm:text-sm text-[#4E7C59] mt-1">' + pick.ru + '</div>' +
+        '</div>';
+      taskDone['s6-omikuji'] = true;
+      checkSlideComplete();
+    }
+
+    /* =========================================================================
+       RENDER SLIDE
+       ========================================================================= */
+    function renderSlide() {
+      updateHeader();
+      const container = document.getElementById('slide-container');
+      const slide = SLIDES[currentIndex];
+      container.classList.remove('slide-enter');
+      void container.offsetWidth;
+      container.classList.add('slide-enter');
+
+      const imageHtml = renderPostcardImage(slide.image, slide.imageAlt);
+
+      if (slide.type === 'cover') {
+        document.getElementById('next-wrap').classList.add('hidden');
+        container.innerHTML =
+          '<div class="text-center space-y-5 py-2">' +
+          '<div class="inline-block px-4 py-1 rounded-full bg-[#C83E37]/10 text-[#C83E37] font-bold text-sm">' +
+          slide.subtitleHtml +
+          '</div>' +
+          '<h1 class="text-3xl sm:text-5xl font-black text-[#2B3A55] tracking-wide">' +
+          slide.titleHtml +
+          '</h1>' +
+          imageHtml +
+          '<div class="pt-2">' +
+          '<button onclick="startGame()" class="jp-btn primary-btn px-10 py-3.5 rounded-2xl text-xl sm:text-2xl font-black">' +
+          'スタート！' +
+          '</button>' +
+          '</div>' +
+          '</div>';
+        return;
+      }
+
+      if (slide.type === 'final') {
+        document.getElementById('next-wrap').classList.add('hidden');
+        sfxFanfare();
+        startConfetti();
+        container.innerHTML =
+          '<div class="text-center space-y-5 py-2">' +
+          '<div class="inline-block px-4 py-1 rounded-full bg-[#D4A853]/20 text-[#9C7331] font-black text-base">' +
+          slide.subtitleHtml +
+          '</div>' +
+          '<h2 class="text-3xl sm:text-4xl font-black text-[#C83E37]">' +
+          slide.titleHtml +
+          '</h2>' +
+          imageHtml +
+          '<div class="pt-2 flex flex-wrap justify-center gap-3">' +
+          '<button onclick="restartGame()" class="jp-btn primary-btn px-8 py-3 rounded-2xl text-lg font-bold">' +
+          'もういちど' +
+          '</button>' +
+          '<button onclick="showFarewell()" class="jp-btn px-8 py-3 rounded-2xl text-lg font-bold bg-white border-2 border-[#2B3A55] text-[#2B3A55] hover:bg-[#EEF2F8]">' +
+          'おしまい' +
+          '</button>' +
+          '</div>' +
+          '</div>';
+        return;
+      }
+
+      const tasksHtml = slide.tasks.map(function (task, tIdx) {
+        const isDone = !!taskDone[task.id];
+
+        if (task.kind === 'choice') {
+          const optsHtml = task.options.map(function (opt, idx) {
+            return '<button onclick="handleChoice(\'' + task.id + '\', ' + idx + ', this)" ' +
+              (isDone ? 'disabled ' : '') +
+              'class="jp-btn choice-btn px-4 py-3 rounded-xl font-bold text-sm sm:text-base ' +
+              (isDone && opt.correct ? 'correct' : '') + '">' +
+              opt.label +
+              '</button>';
+          }).join('');
+
+          const expHtml = task.explanationRu
+            ? '<div id="exp-' + task.id + '" class="' + (isDone ? '' : 'hidden') + ' mt-2 bg-white border-2 border-[#D4A853] rounded-xl p-3.5 text-sm text-[#2D2926] leading-relaxed">' +
+              '<span class="font-bold text-[#C83E37]">💡</span> ' + task.explanationRu +
+              '</div>'
+            : '';
+
+          return '<div class="bg-[#FAF5EB] border-2 border-[#E8DCC8] rounded-2xl p-4 sm:p-5 space-y-3">' +
+            '<div class="flex items-start justify-between gap-2">' +
+            '<p class="text-base sm:text-lg font-bold text-[#2B3A55]">Q' + (tIdx + 1) + '. ' + task.questionHtml + '</p>' +
+            '<span id="fb-' + task.id + '" class="shrink-0 text-sm">' + (isDone ? '<span class="text-[#4E7C59] font-bold">◯ せいかい！</span>' : '') + '</span>' +
+            '</div>' +
+            '<div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">' + optsHtml + '</div>' +
+            expHtml +
+            '</div>';
+        }
+
+        if (task.kind === 'match') {
+          const descOrder = [task.pairs[2], task.pairs[0], task.pairs[1]];
+          const wordsHtml = task.pairs.map(function (p) {
+            return '<button data-id="' + p.id + '" onclick="selectMatchWord(\'' + p.id + '\')" ' +
+              (matchedPairs[p.id] ? 'disabled ' : '') +
+              'class="jp-btn choice-btn match-word-btn py-3 px-3 rounded-xl font-bold text-base ' +
+              (matchedPairs[p.id] ? 'correct' : '') + '">' + p.word + '</button>';
+          }).join('');
+          const descsHtml = descOrder.map(function (p) {
+            return '<button data-id="' + p.id + '" onclick="selectMatchDesc(\'' + p.id + '\', this)" ' +
+              (matchedPairs[p.id] ? 'disabled ' : '') +
+              'class="jp-btn choice-btn py-3 px-3 rounded-xl font-bold text-sm sm:text-base ' +
+              (matchedPairs[p.id] ? 'correct' : '') + '">' + p.desc + '</button>';
+          }).join('');
+
+          return '<div class="bg-[#FAF5EB] border-2 border-[#E8DCC8] rounded-2xl p-4 sm:p-5 space-y-4">' +
+            '<div class="flex flex-wrap items-center justify-between gap-2">' +
+            '<p class="text-base sm:text-lg font-bold text-[#2B3A55]">Q' + (tIdx + 1) + '. ' + task.questionHtml + '</p>' +
+            '<span id="fb-s5-match" class="text-sm font-bold">' + (isDone ? '<span class="text-[#4E7C59]">◯ ぜんぶ せいかい！</span>' : '') + '</span>' +
+            '</div>' +
+            '<div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">' + wordsHtml + '</div>' +
+            '<div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">' + descsHtml + '</div>' +
+            '</div>';
+        }
+
+        if (task.kind === 'omikuji') {
+          return '<div class="bg-[#FAF5EB] border-2 border-[#E8DCC8] rounded-2xl p-4 sm:p-5 text-center">' +
+            '<p class="text-base sm:text-lg font-bold text-[#2B3A55] mb-3">Q' + (tIdx + 1) + '. ' + task.questionHtml + '</p>' +
+            '<button onclick="drawOmikuji()" class="jp-btn px-6 py-2.5 rounded-2xl bg-[#D4A853] hover:bg-[#c69842] text-white font-black text-base shadow-md">' +
+            '🔔 おみくじを ひく' +
+            '</button>' +
+            '<div id="omikuji-result">' + (isDone ? '<div class="text-sm font-bold text-[#4E7C59] mt-2">◯ おみくじを ひきました！</div>' : '') + '</div>' +
+            '</div>';
+        }
+
+        return '';
+      }).join('');
+
+      container.innerHTML =
+        '<div class="space-y-5">' +
+        '<div class="text-center space-y-2">' +
+        '<h2 class="text-2xl sm:text-3xl font-black text-[#C83E37]">' + slide.titleHtml + '</h2>' +
+        '<p class="text-base sm:text-xl font-bold text-[#2D2926]">' + slide.introHtml + '</p>' +
+        '</div>' +
+        imageHtml +
+        '<div class="space-y-3.5">' + tasksHtml + '</div>' +
+        '</div>';
+
+      checkSlideComplete();
+    }
+
+    /* =========================================================================
+       CONFETTI ANIMATION FOR FINALE
+       ========================================================================= */
+    const confettiCanvas = document.getElementById('confetti-canvas');
+    const cCtx = confettiCanvas.getContext('2d');
+    let confettiPieces = [];
+    let confettiAnimId = null;
+
+    function resizeConfetti() {
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeConfetti);
+    resizeConfetti();
+
+    function startConfetti() {
+      stopConfetti();
+      const colors = ['#C83E37', '#D4A853', '#4E7C59', '#2B3A55', '#FFFFFF'];
+      confettiPieces = Array.from({ length: 85 }, function () {
+        return {
+          x: Math.random() * confettiCanvas.width,
+          y: Math.random() * -confettiCanvas.height,
+          w: 7 + Math.random() * 6,
+          h: 10 + Math.random() * 8,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          speed: 2 + Math.random() * 2.5,
+          angle: Math.random() * Math.PI * 2,
+          spin: (Math.random() - 0.5) * 0.1
+        };
+      });
+
+      function draw() {
+        cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+        confettiPieces.forEach(function (p) {
+          p.y += p.speed;
+          p.x += Math.sin(p.angle) * 0.8;
+          p.angle += p.spin;
+          if (p.y > confettiCanvas.height + 20) {
+            p.y = -20;
+            p.x = Math.random() * confettiCanvas.width;
+          }
+          cCtx.save();
+          cCtx.translate(p.x, p.y);
+          cCtx.rotate(p.angle);
+          cCtx.fillStyle = p.color;
+          cCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          cCtx.restore();
+        });
+        confettiAnimId = requestAnimationFrame(draw);
+      }
+      draw();
+    }
+
+    function stopConfetti() {
+      if (confettiAnimId) {
+        cancelAnimationFrame(confettiAnimId);
+        confettiAnimId = null;
+      }
+      cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+    }
+
+    /* =========================================================================
+       INIT
+       ========================================================================= */
+    window.addEventListener('DOMContentLoaded', function () {
+      renderSlide();
+    });
+  </script>
+</body>
+</html>
